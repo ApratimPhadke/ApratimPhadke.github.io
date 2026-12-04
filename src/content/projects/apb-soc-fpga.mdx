@@ -1,0 +1,27 @@
+---
+title: APB SoC with UART and I2C on an Artix-7 FPGA
+command: apb-soc
+tagline: An AMBA APB3 bus connecting UART and I2C peripherals, with a hardware self-test, on a Nexys-4 board.
+tracks: [silicon]
+order: 9
+spec:
+  platform: Digilent Nexys-4 (Artix-7 FPGA)
+  interfaces: AMBA APB3 bus; UART, I2C master
+  tools: Verilog, Icarus Verilog, GTKWave, Yosys
+  status: Synthesized and verified on the FPGA
+  repo: https://github.com/ApratimPhadke/APB-BUS-
+verification:
+  - Self-checking testbench for UART transmission, simulated in Icarus Verilog with GTKWave waveforms
+  - Synthesized and verified on an Artix-7 FPGA at 5.12% LUT utilization
+  - Hardware self-test (BIST) FSM exercises the APB bus, UART and I2C on the board
+related: [ronan, sar-adc-sky130]
+---
+
+## What I built
+
+A small SoC-style peripheral subsystem in Verilog. Every peripheral sits behind an APB slave interface, the way a CPU would reach memory-mapped registers in an SoC.
+
+- **Bus:** AMBA APB v3 with `PSEL`, `PENABLE`, `PREADY` and `PSLVERR`.
+- **UART:** 32-bit register map (control, status, TX data, RX data), default 9600 baud at 100 MHz, interrupts on TX done and RX valid.
+- **I2C master:** FSM-based, with start/stop/read/write control, clock synchronisation and ACK-error handling.
+- **BIST:** a top-level FSM that tests the bus and both peripherals without a soft-core processor. Board LEDs show heartbeat, UART and I2C interrupts and test pass.

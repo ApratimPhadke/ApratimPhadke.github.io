@@ -1,0 +1,3 @@
+{
+  "01-ipc-benchmark-results.png": "Three charts comparing QNX message passing and shared memory: latency over the first 2000 iterations, the latency distribution, and mean latency with standard deviation (1513.03 and 1635.67 microseconds)"
+}

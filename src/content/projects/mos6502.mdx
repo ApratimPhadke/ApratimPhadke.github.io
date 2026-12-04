@@ -8,16 +8,18 @@ order: 3
 diagram: mos6502
 og: true
 spec:
-  platform: C++ (CMake presets)
+  platform: C++20 (CMake presets; GCC 13 and Clang 22)
   interfaces: run6502 CLI
   tools: CMake, ctest, mutation testing
   status: Working, test suites passing
-  # TODO: repo URL (add `repo:` here when public)
+  repo: https://github.com/ApratimPhadke/mos6502
 verification:
   - 87/87 unit tests (ctest) pass
   - Klaus Dormann functional test passes (reaches its success trap after 96,241,367 cycles)
   - Bruce Clark decimal-mode test passes
   - "Mutation testing: 18/18 mutants caught (18 killed, 0 survived, 0 invalid)"
+  - ASan and UBSan clean; GCC 13 and Clang 22 build clean with -Wall -Wextra -Wconversion -Werror
+  - 99.7% line coverage of the core sources
   - "bench_cpu: 424.1 MHz emulated (best of 5, 200,000,000 cycles)"
 ---
 import BlockDiagram from '../../components/BlockDiagram.astro';

@@ -8,7 +8,10 @@ diagram: reflex
 spec:
   platform: Raspberry Pi 4 running QNX
   status: In progress — QNX Global Hackathon 2026
-  # TODO: repo URL (https://github.com/ApratimPhadke/Reflex) is hidden for now; add `repo:` when ready. Do not show the deadline date.
+  repo: https://github.com/ApratimPhadke/Reflex
+  # Do not show the deadline date.
+verification:
+  - In the repo's simulator test the network goes from untrained to tracking in a few minutes, with over a hundred guardian interventions and no plant failures (dashboard shows 0 balls lost)
 related: []
 ---
 import BlockDiagram from '../../components/BlockDiagram.astro';

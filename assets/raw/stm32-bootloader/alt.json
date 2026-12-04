@@ -1,0 +1,4 @@
+{
+  "01-blackpill-board.png": "The STM32F411 BlackPill board on a breadboard with the power and user LEDs lit and four jumper wires attached",
+  "02-st-link-v2.png": "The ST-Link V2 debugger used to flash the bootloader and application"
+}

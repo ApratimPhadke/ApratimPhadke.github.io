@@ -1,0 +1,22 @@
+---
+title: MCU Visualizer
+command: mcu-visualizer
+tagline: Real-time memory and execution tracker for microcontrollers.
+tracks: [tools, firmware]
+order: 19
+spec:
+  platform: Host GUI (Python, PyQt6) with a C++ core; Arduino-style target library
+  interfaces: Serial
+  tools: C++, Python, PyQt6
+  repo: https://github.com/ApratimPhadke/MCUVisualizer
+related: [qt-tools]
+---
+
+## What I built
+
+A tool that shows what a microcontroller is doing while it runs.
+
+- **Memory:** live Flash and SRAM usage, with the layout taken from the compiled ELF file.
+- **Execution:** function calls, stack depth and timing, streamed over serial.
+- **Architecture:** a C++ core for ELF parsing, memory analysis and serial handling; a PyQt6 GUI; and a lightweight instrumentation library for the target (the README quotes under 1 KB of overhead).
+- **Boards:** Arduino, ESP32 and NodeMCU. STM32 and Raspberry Pi Pico are listed as coming soon.

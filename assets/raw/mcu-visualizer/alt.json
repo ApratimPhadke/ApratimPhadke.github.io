@@ -1,0 +1,4 @@
+{
+  "01-chip-architecture-view.png": "MCU Visualizer window on the Chip Architecture tab: Flash, CPU and SRAM blocks, the Load ELF File and Connect controls, and the performance and events panels",
+  "02-serial-monitor.png": "MCU Visualizer connected to a serial port, showing a live serial monitor of function enter and exit, variable change and heap events with timestamps"
+}

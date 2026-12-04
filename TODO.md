@@ -22,13 +22,20 @@ Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the c
 - [ ] Status wording I chose: mos6502 "Working, test suites passing"; KRONOS "Running on STM32F407"; LNA "Simulated (ngspice)"; humanoid "Built for the industrial humanoid at Vector Robotics".
 - [ ] Project categories (filter chips) are my assignment; seven-segment PCB and microgrid inverter have none.
 
+## From the GitHub import (check these)
+- [ ] **Industrial_arm** is a public repo holding Vector Robotics arm code ("Vector Robotics Arm - ESP32 + Laptop Control Package"). I did not link or use it. You said company code stays private: confirm Vector is OK with it being public, or make it private.
+- [ ] KRONOS README says it was developed and debugged in the **IAR simulator**. I corrected the page (it no longer says it ran on the STM32F407 board). Confirm whether it has run on hardware.
+- [ ] Reflex repo is public and now linked (you earlier asked to hide it "for now"). Tell me if you want it hidden again.
+- [ ] Qt/C++ tools page says "Qt/C++"; MCU Visualizer is a C++ core with a PyQt6 GUI. Reword the Qt page if needed; the Verilog circuit visualizer repo was not found on your profile.
+- [ ] Not imported: neural-riscv-project (RONAN predecessor with different numbers: 98.5% accuracy, 0.990 IPC), many small Verilog practice repos, web/ML apps (TeamLoom, Email-Autoresponder, energy/food forecasting, MyBloggie, SatyaCheck, HopeHelp), LED_Driver_Optimized, STM_Practice_Src_Codes. Say which you want.
+
 ## TODO (content I do not have)
 - [ ] **SAR ADC UVM:** list the actual UVM components (sequencer, driver, monitor, scoreboard, coverage, ...). I will then draw the testbench as an SVG.
-- [ ] Repo URLs: mos6502, KRONOS, SAR ADC, LNA, SRAM, RONAN, Universal Emulator, Qt tools. Add `repo:` in the project frontmatter and the link appears. Reflex (`https://github.com/ApratimPhadke/Reflex`) stays hidden for now.
+- [ ] Repo URLs still missing: SAR ADC, LNA, SRAM, RONAN, Universal Emulator, Qt tools (Verilog visualizer). Linked from your GitHub: mos6502, KRONOS, Reflex, duke390dash, QNX IPC bench, APB SoC, STM32 bootloader, MCU Visualizer, 8-bit CPU.
 - [ ] KRONOS measured context-switch time.
 - [ ] "What I'd do next" for each flagship (not written, no data given).
 - [ ] SAR ADC / SRAM results (INL/DNL, ENOB, area, SNM...) if you have them.
-- [ ] QNX IPC latency benchmark: what was measured, board, results.
+- [ ] QNX IPC bench: the repo README says medians are "in the ~1 µs range" but its table and plot show ~1000 µs. I used the table/plot (µs). Confirm the unit and which target (QEMU or hardware).
 - [ ] Teleop harness: MCU/IMU parts, how it talks to the robot, a block diagram.
 - [ ] Details for Universal Emulator, Qt tools, 7-segment PCB, microgrid inverter.
 - [ ] FREEMIND (AI/ML advisory) and Paragon Technologies: left out until you say whether and what to include.
@@ -70,4 +77,11 @@ Source key: **B3** = brief section 3 (experience), **B4** = brief section 4 (pro
 | #1 to #7 on flagship cards | home | display order only |
 | FIG. 1, photo N | project pages | numbering only |
 | 22310657 (inside the college email address) | contact, built in the browser | your message (college email) |
+| 0x08004000, STM32F411CEU6, PA0, CRC32 | STM32 bootloader page | repo README (STM32_Bootloader_Application_Project) |
+| APB v3, 9600 baud, 100 MHz, 5.12% LUT, Nexys-4 | APB SoC page | repo README and repo description (APB-BUS-) |
+| 10,000 iterations, 200 warm-up; 996.7 / 1513.0 / 13,608.3 µs; 1098.5 / 1635.7 / 14,006.3 µs; 3–5x; 4-stage; QNX 8 | QNX IPC page | repos qnx_ipx_bench and QNX-Automotive-ADAS-IPC-Latency-Analyze |
+| 99.7% coverage, GCC 13, Clang 22 | mos6502 | repo README |
+| IAR 9.70.4 | KRONOS | repo README, screenshot title bar |
+| over a hundred interventions, 0 balls lost | Reflex | repo README, dashboard screenshot |
+| 8-bit, 256 bytes | 8-bit CPU page | repo README |
 | 404 | 404 page | HTTP status |

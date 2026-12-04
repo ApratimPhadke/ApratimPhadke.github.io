@@ -1,12 +1,22 @@
 ---
 title: QNX Neutrino IPC latency benchmark
 command: qnx-ipc
-tagline: Benchmark of inter-process communication latency on QNX Neutrino.
+tagline: Message passing versus shared memory on QNX Neutrino, measured as p50/p99 latency.
 tracks: [firmware]
 order: 14
 spec:
-  platform: QNX Neutrino
-  # TODO: what was measured, on which board, results, repo URL
+  platform: QNX Neutrino (x86-64 target; QNX 8 in QEMU)
+  tools: C, Python (plots)
+  repo: https://github.com/ApratimPhadke/qnx_ipx_bench
+verification:
+  - "10,000 round trips after 200 warm-up iterations. Message passing: median 996.7 µs, mean 1513.0 µs, p99 13,608.3 µs"
+  - "Shared memory plus semaphores: median 1098.5 µs, mean 1635.7 µs, p99 14,006.3 µs"
 related: [reflex-qnx-glove]
 ---
-A latency benchmark for QNX Neutrino inter-process communication.
+
+## What I built
+
+Two benchmarks of the same question: which QNX IPC mechanism to use on the critical path.
+
+- **Message passing vs shared memory:** native `MsgSend` / `MsgReceive` against POSIX shared memory with semaphore synchronisation, measuring round-trip latency and plotting its distribution.
+- **4-stage ADAS pipeline:** the same comparison for a 4-stage ADAS-style pipeline on QNX Neutrino 8 in QEMU, written in C, under CPU stress, measuring p50/p99 latency. Python plots showed 3–5x higher throughput for shared memory and better determinism for message passing ([repo](https://github.com/ApratimPhadke/QNX-Automotive-ADAS-IPC-Latency-Analyze)).
