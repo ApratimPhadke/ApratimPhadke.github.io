@@ -4,7 +4,7 @@ command: vrmts
 tagline: Linux motor tooling that became the company-standard motor debugging tool.
 tracks: [robotics, linux]
 flagship: true
-order: 4
+order: 6
 diagram: vrmts
 og: true
 spec:
@@ -22,9 +22,9 @@ The company's robots use motors on CAN and a servo drive on Modbus RTU, and all 
 
 ## What I built
 
-- **VRMTS:** a Linux motor-control and debugging CLI. It became the company's standard motor debugging tool.
-- **`vrmts_hardware`:** a ros2_control hardware-interface plugin for Feetech ST3215 and RobStride RS02 CAN motors.
-- **SocketCAN library:** a userspace SocketCAN library for RobStride actuators.
+- **VRMTS:** a Linux motor-control and debugging CLI. It is now the company-standard bring-up and debugging tool.
+- **`vrmts_hardware`:** a ros2_control plugin for RobStride RS02/RS04 (also Feetech ST3215).
+- **SocketCAN driver:** a C++ SocketCAN driver for RobStride actuators.
 - **Modbus RTU CLI:** a Linux CLI for the Leadshine ELD2-RS7010 servo drive, with multiple operating modes and no extra MCU.
 
 ## How it works

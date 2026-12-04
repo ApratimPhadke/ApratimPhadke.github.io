@@ -83,6 +83,7 @@
 .log > li { margin: 0 0 1.75rem; }
 .log .stamp { color: var(--amber); }
 .log .org { color: var(--accent); font-weight: 700; }
+.log h3 { margin: 1rem 0 0.2rem; font-size: var(--step-0); }
 .log ul { margin-top: 0.5rem; }
 .log .meta { color: var(--fg-dim); margin: 0.1rem 0 0; }
 
@@ -101,3 +102,10 @@ footer.site-foot { margin-top: 4rem; border-top: 1px solid var(--line); padding:
 
 /* ---- prose (about, 404) ---- */
 .prose { max-width: var(--measure); }
+
+/* keep the header on one row on wide screens (two resume buttons) */
+@media (min-width: 52rem) {
+  .bar { flex-wrap: nowrap; }
+  .nav-links { gap: 0.8rem; font-size: var(--step--1); flex-wrap: nowrap; }
+  .nav-links .btn { padding: 0.25rem 0.55rem; }
+}

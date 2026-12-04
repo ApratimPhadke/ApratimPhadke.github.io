@@ -46,7 +46,8 @@ const { title, description, image, type, noindex, jsonLd } = Astro.props;
           <a href="/#skills">skills</a>
           <a href="/about/">about</a>
           <a href="/#contact">contact</a>
-          <a class="btn" href="/resume.pdf">Resume</a>
+          <a class="btn" href={site.resumeVlsi}>Resume (VLSI/DV)</a>
+          <a class="btn" href={site.resumeEmbedded}>Resume (Embedded)</a>
           <button class="btn" type="button" id="theme-toggle" aria-label="Switch colour theme">theme</button>
         </nav>
       </div>

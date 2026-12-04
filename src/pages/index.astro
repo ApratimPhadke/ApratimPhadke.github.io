@@ -41,7 +41,8 @@ const jsonLd = {
           <dt>links</dt><dd><a href={site.github}>github</a> · <a href={site.linkedin}>linkedin</a></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="/resume.pdf">Resume</a>
+          <a class="btn primary" href={site.resumeVlsi}>Resume (VLSI/DV)</a>
+          <a class="btn primary" href={site.resumeEmbedded}>Resume (Embedded)</a>
           <a class="btn" href={site.github}>GitHub</a>
           <a class="btn" href={site.linkedin}>LinkedIn</a>
           <a class="btn" href="#contact" data-mail="link" data-u={site.emailUser} data-d={site.emailDomain}>Email</a>
@@ -107,7 +108,8 @@ const jsonLd = {
           </li>
         ))}
       </ol>
-      <p class="dim">{site.leadership}. {site.education}, graduating {site.grad}. CGPA {site.cgpa}.</p>
+      <p class="dim">{site.leadership}. {site.education}, expected {site.grad}. CGPA {site.cgpa}/10.</p>
+      <p class="dim">Coursework: {site.coursework}.</p>
     </section>
 
     <section id="skills" aria-labelledby="skills-h">
@@ -130,7 +132,7 @@ const jsonLd = {
         <li><span class="k">email</span><a href="#contact" data-mail="text" data-u={site.emailUser} data-d={site.emailDomain}><noscript>{site.emailUser} [at] {site.emailDomain.replace('.', ' [dot] ')}</noscript></a></li>
         <li><span class="k">github</span><a href={site.github}>github.com/ApratimPhadke</a></li>
         <li><span class="k">linkedin</span><a href={site.linkedin}>linkedin.com/in/apratimphadke</a></li>
-        <li><span class="k">resume</span><a href="/resume.pdf">resume.pdf</a></li>
+        <li><span class="k">resume</span><a href={site.resumeVlsi}>VLSI/DV</a> · <a href={site.resumeEmbedded}>Embedded</a></li>
       </ul>
     </section>
   </div>

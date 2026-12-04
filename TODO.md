@@ -3,7 +3,8 @@
 Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the content files (never rendered on the page) and are listed here.
 
 ## Needs a file from you
-- [ ] `public/resume.pdf` is a one-line placeholder. Replace it with your resume.
+- [ ] `public/resume-vlsi.pdf` and `public/resume-embedded.pdf` are one-line placeholders. Replace them with your resumes.
+- [ ] **Remove your phone number from both PDFs before you commit them.**
 - [ ] `assets/raw/profile/headshot.jpg` headshot (until then a framed "AP" monogram shows; also used on the home OG image).
 - [ ] Project photos/screenshots into `assets/raw/<project-slug>/` (they replace the diagram on the card automatically). No Vector robot photos until permission is confirmed.
 
@@ -13,19 +14,18 @@ Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the c
   - B: "I ship firmware and Linux tooling for humanoids and AMRs, and I take small analog and digital designs from RTL through routing and DRC/LVS on Sky130."
 
 ## CONFIRM (facts I could not verify)
-- [ ] Vector Robotics end date/duration shown on the certificate (site shows Jun 2026 – Dec 2026).
 - [ ] Vector permission for robot photos, customer names and the media-appearance item in brief section 3 (all kept off the site).
-- [ ] CGPA 8.41 exact value.
-- [ ] KRONOS: exact TI LaunchPad board (site says "a TI LaunchPad").
 - [ ] RONAN: which benchmark the 99.89% was measured on.
-- [ ] SAR ADC: did the layout come out DRC/LVS clean? (site only says the flow ran through routing and DRC/LVS).
-- [ ] Humanoid diagram: how the Axon SBC connects to the ESP32/STM32 layer (the link is drawn unlabelled).
-- [ ] Status wording I chose: mos6502 "Working, test suites passing"; KRONOS "Running on STM32F407"; SAR ADC "Flow run through routing and DRC/LVS"; LNA "Simulated (ngspice)"; humanoid "Built for the industrial humanoid at Vector Robotics".
+- [ ] KRONOS: exact TI LaunchPad board (site says "a TI LaunchPad"); how the new "EDF scheduling" feature relates to KRONOS-W (both are listed).
+- [ ] SAR ADC: was the layout DRC/LVS clean? (site only says routing with DRC/LVS was done in Cadence Virtuoso).
+- [ ] Humanoid diagram: how the Axon SBC connects to the ESP32/STM32 layer (drawn unlabelled).
+- [ ] Status wording I chose: mos6502 "Working, test suites passing"; KRONOS "Running on STM32F407"; LNA "Simulated (ngspice)"; humanoid "Built for the industrial humanoid at Vector Robotics".
+- [ ] mos6502 still shows two figures from the earlier brief that the resume text omitted: 96,241,367 cycles and ~424 MHz (bench_cpu). Keep or drop?
 - [ ] Project categories (filter chips) are my assignment; seven-segment PCB and microgrid inverter have none.
 
 ## TODO (content I do not have)
-- [ ] Repo URLs: mos6502, KRONOS, SAR ADC, LNA, SRAM, RONAN, Universal Emulator, Qt tools. Add `repo:` in the project frontmatter and the link appears. Reflex repo (`https://github.com/ApratimPhadke/Reflex`) stays hidden for now; add it when public.
-- [ ] ifm electronic dates.
+- [ ] **SAR ADC UVM:** list the actual UVM components (sequencer, driver, monitor, scoreboard, coverage, ...). I will then draw the testbench as an SVG.
+- [ ] Repo URLs: mos6502, KRONOS, SAR ADC, LNA, SRAM, RONAN, Universal Emulator, Qt tools. Add `repo:` in the project frontmatter and the link appears. Reflex (`https://github.com/ApratimPhadke/Reflex`) stays hidden for now.
 - [ ] KRONOS measured context-switch time.
 - [ ] "What I'd do next" for each flagship (not written, no data given).
 - [ ] SAR ADC / SRAM results (INL/DNL, ENOB, area, SNM...) if you have them.
@@ -39,31 +39,33 @@ Source key: **B3** = brief section 3 (experience), **B4** = brief section 4 (pro
 
 | Number as shown | Where | Source |
 |---|---|---|
-| 2027 (graduation) | home, about | B2 |
-| 8.41 (CGPA) | home | B2, A7 (CONFIRM) |
-| Jun 2026 – Dec 2026, `[2026-06]` | experience | B3, A6 (CONFIRM) |
+| expected 2027 | home, about | resume (update message s1) |
+| CGPA 8.41/10 | home | resume (s1) |
+| Jun 2026 – Dec 2026, `[2026-06]` | experience (Vector) | resume (s2) |
+| Completed Jun 2026, `[2026-06]` | experience (ifm) | resume (s2) |
 | Dec 2026 – Feb 2027 | Currently strip | A12 |
-| 4 humanoids (3 domestic, 1 industrial) | experience | B3 |
-| 3 customer deployments | experience | B3 |
-| "one quarter" cost reduction | experience | B3 |
-| RS04, RS02 (2x RS04 shoulders) | humanoid page, experience | B4.1, B3 |
+| 4 humanoids (3 domestic, 1 industrial) | experience | resume (s2) |
+| 3 field deployments | experience | resume (s2) |
+| "one quarter" teleop harness cost | experience | resume (s2: 1/4) |
+| RS02, RS04, 2x RS04 shoulders | humanoid, VRMTS, experience | B4.1, resume (s2) |
 | 48 -> 12 V, 12 V rail | humanoid page | B4.1 |
 | CJMCU-2551 | humanoid, duke390dash | B4.1, B4.5 |
-| ST3215, ELD2-RS7010, CR1204 | VRMTS page, experience | B3 |
-| 87/87 ctest | mos6502 | B4.2 |
-| 96,241,367 cycles | mos6502 | B4.2 |
-| 18/18 mutants | mos6502 | B4.2 |
-| ~424 MHz | mos6502 | B4.2 |
-| 6502 (chip name), Klaus Dormann, Bruce Clark | mos6502 | B4.2 |
+| ST3215, ELD2-RS7010 | VRMTS, experience | B3, resume (s2) |
+| CR1204 (ecomatDisplay), aarch64, dual-camera | experience (ifm) | resume (s2) |
+| 87/87 unit tests | mos6502 | resume (s3), B4.2 |
+| 18/18 mutants | mos6502 | resume (s3), B4.2 |
+| 96,241,367 cycles | mos6502 | B4.2 (CONFIRM keep) |
+| ~424 MHz | mos6502 | B4.2 (CONFIRM keep) |
+| 6502 (chip), Klaus Dormann, Bruce Clark | mos6502 | B4.2, resume (s3) |
+| RV32IM, quad-core (4), 99.89%, six (6) configurations | RONAN | resume (s3); 99.89% benchmark CONFIRM |
 | STM32F407, Cortex-M4 | KRONOS | B4.3 |
 | KTM Duke 390, 4-wire connector, Bosch 9MB | duke390dash | B4.5 |
 | 8-bit SAR ADC, Sky130 (130) | SAR ADC | B4.6 |
 | 2.4 GHz, S11 < −12 dB, 15 dB gain, NF < 2.2 dB | LNA | B4.6, A9 |
 | 6T | SRAM | B4.6 |
-| RV32IM, quad-core, 99.89% | RONAN | B4 secondary |
-| Raspberry Pi 4 | Reflex, Currently strip | B4 secondary, A12 |
-| QNX Global Hackathon 2026 | Reflex | B4 secondary, A11 |
-| #1 to #6 on flagship cards | home | display order only (B4 order) |
+| RV32IM, ARM Cortex-M, AMBA APB, I2C, SPI, UART, STM32, CAN | skills | resume (s4) |
+| Raspberry Pi 4 | Reflex, Currently strip | B4, A12 |
+| QNX Global Hackathon 2026 | Reflex | B4, A11 |
+| #1 to #7 on flagship cards | home | display order only |
 | FIG. 1, photo N | project pages | numbering only |
 | 404 | 404 page | HTTP status |
-| aarch64 | experience (ifm) | B3 |

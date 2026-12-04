@@ -1,10 +1,10 @@
 ---
-title: mos6502, a cycle-accurate 6502 CPU emulator
+title: mos6502, a cycle-counted instruction-set model
 command: mos6502
-tagline: C++ emulator with a CLI, checked against the standard 6502 test suites.
+tagline: C++ 6502 instruction-set model with a CLI, checked against the standard 6502 test suites.
 tracks: [tools, firmware]
 flagship: true
-order: 2
+order: 3
 diagram: mos6502
 og: true
 spec:
@@ -14,21 +14,21 @@ spec:
   status: Working, test suites passing
   # TODO: repo URL (add `repo:` here when public)
 verification:
-  - 87/87 ctest tests pass
-  - Klaus Dormann functional test reaches its success trap after 96,241,367 cycles
+  - 87/87 unit tests (ctest) pass
+  - Klaus Dormann functional test passes (reaches its success trap after 96,241,367 cycles)
   - Bruce Clark decimal-mode test passes
-  - Mutation testing kills 18/18 mutants
+  - "Mutation testing: 18/18 mutants caught"
   - bench_cpu runs at ~424 MHz emulated
 ---
 import BlockDiagram from '../../components/BlockDiagram.astro';
 
 ## Problem
 
-A CPU emulator is only as useful as the evidence that it matches the real chip, cycle for cycle.
+An instruction-set model is only as useful as the evidence that it behaves like the real chip.
 
 ## What I built
 
-A cycle-accurate emulator of the MOS 6502 in C++, built with CMake presets, with a `run6502` command-line runner and a `bench_cpu` benchmark.
+A cycle-counted instruction-set model of the MOS 6502 in C++, built with CMake presets, with a `run6502` command-line runner and a `bench_cpu` benchmark.
 
 ## How it works
 

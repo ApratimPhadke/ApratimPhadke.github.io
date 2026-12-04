@@ -1,17 +1,17 @@
 ---
 title: KRONOS, a preemptive bare-metal RTOS
 command: kronos
-tagline: Preemptive RTOS for Cortex-M4 with PendSV context switching and MPU task isolation.
+tagline: "Preemptive RTOS for Cortex-M4: PendSV context switching, MPU isolation, DWT profiling and EDF scheduling."
 tracks: [firmware]
 flagship: true
-order: 3
+order: 4
 diagram: kronos
 og: true
 spec:
   platform: STM32F407 (Cortex-M4); ported to a TI LaunchPad
   tools: DWT cycle counter, MPU
   status: Running on STM32F407
-  # TODO: repo URL; CONFIRM exact TI LaunchPad board (Stellaris or other); measured context-switch time
+  # TODO: clarify how EDF scheduling here relates to KRONOS-W; repo URL; CONFIRM exact TI LaunchPad board (Stellaris or other); measured context-switch time
 related: []
 ---
 import BlockDiagram from '../../components/BlockDiagram.astro';
@@ -27,6 +27,7 @@ A preemptive bare-metal RTOS for the STM32F407 (Cortex-M4) with:
 - **PendSV context switching** between tasks
 - **MPU task isolation**, so a faulty task cannot overwrite another
 - **DWT cycle profiling** for measuring timing on hardware
+- **EDF scheduling**
 
 It has also been ported to a TI LaunchPad.
 

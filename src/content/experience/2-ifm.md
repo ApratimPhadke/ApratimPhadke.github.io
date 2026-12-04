@@ -1,10 +1,17 @@
 ---
-org: ifm electronic
-short: ifm-electronic
-role: Embedded Linux BSP Validation (industry-sponsored project)
-location: Germany (remote)
-# TODO: ifm dates.
+org: ifm ecomatic gmbh
+short: ifm-ecomatic
+role: 'Industry project: Benchmarking of Cameras on ifm ecomatDisplay CR1204'
+location: Essen, Germany (remote)
+stamp: 2026-06
+dates: Completed Jun 2026
 order: 2
 ---
-- Embedded Linux BSP validation on an aarch64 SoC: GStreamer RTSP pipelines, tcpdump ARP debugging, framebuffer stride diagnosis.
-- Programmed the ifm CR1204 PLC-integrated HMI in CODESYS.
+### Embedded Linux Validation
+- Built a benchmarking setup for dual-camera RTSP streaming on the aarch64 CR1204, with real-time CPU, memory and network telemetry.
+
+### Root-Cause Debugging
+- Optimised decoding with multithreaded GStreamer pipelines and direct framebuffer rendering.
+- Traced a framebuffer stride fault and an ARP conflict that were causing network drops.
+
+Also programmed the CR1204 HMI in CODESYS.
