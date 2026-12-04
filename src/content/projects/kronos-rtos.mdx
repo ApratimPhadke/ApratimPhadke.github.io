@@ -9,9 +9,11 @@ diagram: kronos
 og: true
 spec:
   platform: STM32F407 (Cortex-M4); ported to a TI LaunchPad
-  tools: DWT cycle counter, MPU
+  tools: IAR Embedded Workbench, DWT cycle counter, MPU
   status: Running on STM32F407
   # TODO: clarify how EDF scheduling here relates to KRONOS-W; repo URL; CONFIRM exact TI LaunchPad board (Stellaris or other); measured context-switch time
+verification:
+  - Running on the STM32F407 under an IAR debug session, with tasks A, B and C and an idle task scheduled by the SysTick handler (screenshots above)
 related: []
 ---
 import BlockDiagram from '../../components/BlockDiagram.astro';

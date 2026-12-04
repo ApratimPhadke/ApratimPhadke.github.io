@@ -1,0 +1,5 @@
+{
+  "01-tasks-running-iar.jpg": "IAR Embedded Workbench debugging KRONOS on a Cortex-M4, stopped in SysTick_Handler at tick 43 with tasks blocked and the terminal showing the idle task and tasks A, B and C running",
+  "02-systick-breakpoint.jpg": "IAR debug session stopped at a breakpoint in SysTick_Handler at tick 42, with the task table, registers, stack memory and disassembly visible",
+  "03-main-at-reset.jpg": "IAR debug session stopped at the start of main() just after reset, before the MPU, DWT and SysTick are initialised"
+}
