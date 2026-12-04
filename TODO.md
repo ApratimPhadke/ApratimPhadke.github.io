@@ -5,7 +5,7 @@ Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the c
 ## Needs a file from you
 - [ ] `public/resume-vlsi.pdf` and `public/resume-embedded.pdf` are one-line placeholders. Replace them with your resumes.
 - [ ] **Remove your phone number from both PDFs before you commit them.**
-- [ ] Project photos/screenshots into `assets/raw/<project-slug>/` (they replace the diagram on the card automatically). No Vector robot photos until permission is confirmed.
+- [ ] Project photos/screenshots into `assets/raw/<project-slug>/` (they replace the diagram on the card automatically). Humanoid photos are in `assets/raw/humanoid-arm-electronics/` (black bars cropped, a framed wall portrait blurred).
 
 ## Pick one
 - [ ] **Hero sub-line.** Option A is live in `src/data/site.ts`:
@@ -13,7 +13,7 @@ Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the c
   - B: "I ship firmware and Linux tooling for humanoids and AMRs, and I take small analog and digital designs from RTL through routing and DRC/LVS on Sky130."
 
 ## CONFIRM (facts I could not verify)
-- [ ] Vector permission for robot photos, customer names and the media-appearance item in brief section 3 (all kept off the site).
+- [ ] Vector permission: you supplied 3 robot photos and asked for them on the site, so they are live (humanoid project page + card). Customer names and the media-appearance item in brief section 3 stay off the site. Confirm Vector is fine with the photos, and that the finished white humanoid (03) is OK to show and is the robot you mean (I did not label it domestic or industrial).
 - [ ] RONAN: which benchmark the 99.89% was measured on.
 - [ ] KRONOS: exact TI LaunchPad board (site says "a TI LaunchPad"); how the new "EDF scheduling" feature relates to KRONOS-W (both are listed).
 - [ ] SAR ADC: was the layout DRC/LVS clean? (site only says routing with DRC/LVS was done in Cadence Virtuoso).
