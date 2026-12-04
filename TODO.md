@@ -20,7 +20,6 @@ Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the c
 - [ ] SAR ADC: was the layout DRC/LVS clean? (site only says routing with DRC/LVS was done in Cadence Virtuoso).
 - [ ] Humanoid diagram: how the Axon SBC connects to the ESP32/STM32 layer (drawn unlabelled).
 - [ ] Status wording I chose: mos6502 "Working, test suites passing"; KRONOS "Running on STM32F407"; LNA "Simulated (ngspice)"; humanoid "Built for the industrial humanoid at Vector Robotics".
-- [ ] mos6502 still shows two figures from the earlier brief that the resume text omitted: 96,241,367 cycles and ~424 MHz (bench_cpu). Keep or drop?
 - [ ] Project categories (filter chips) are my assignment; seven-segment PCB and microgrid inverter have none.
 
 ## TODO (content I do not have)
@@ -54,9 +53,9 @@ Source key: **B3** = brief section 3 (experience), **B4** = brief section 4 (pro
 | ST3215, ELD2-RS7010 | VRMTS, experience | B3, resume (s2) |
 | CR1204 (ecomatDisplay), aarch64, dual-camera | experience (ifm) | resume (s2) |
 | 87/87 unit tests | mos6502 | resume (s3), B4.2 |
-| 18/18 mutants | mos6502 | resume (s3), B4.2 |
-| 96,241,367 cycles | mos6502 | B4.2 (CONFIRM keep) |
-| ~424 MHz | mos6502 | B4.2 (CONFIRM keep) |
+| 18/18 mutants (0 survived, 0 invalid) | mos6502 | resume (s3), mutation screenshot |
+| 96,241,367 cycles | mos6502 | B4.2, terminal screenshots you supplied |
+| 424.1 MHz, best of 5, 200,000,000 cycles | mos6502 | terminal screenshot you supplied (bench_cpu) |
 | 6502 (chip), Klaus Dormann, Bruce Clark | mos6502 | B4.2, resume (s3) |
 | RV32IM, quad-core (4), 99.89%, six (6) configurations | RONAN | resume (s3); 99.89% benchmark CONFIRM |
 | STM32F407, Cortex-M4 | KRONOS | B4.3 |
