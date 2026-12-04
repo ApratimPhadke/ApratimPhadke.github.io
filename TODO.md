@@ -5,7 +5,6 @@ Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the c
 ## Needs a file from you
 - [ ] `public/resume-vlsi.pdf` and `public/resume-embedded.pdf` are one-line placeholders. Replace them with your resumes.
 - [ ] **Remove your phone number from both PDFs before you commit them.**
-- [ ] `assets/raw/profile/headshot.jpg` headshot (until then a framed "AP" monogram shows; also used on the home OG image).
 - [ ] Project photos/screenshots into `assets/raw/<project-slug>/` (they replace the diagram on the card automatically). No Vector robot photos until permission is confirmed.
 
 ## Pick one

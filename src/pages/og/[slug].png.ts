@@ -23,7 +23,7 @@ async function headshotUri(): Promise<string | undefined> {
   if (!fs.existsSync(dir)) return;
   const f = fs.readdirSync(dir).find((n) => /headshot\.(jpe?g|png|webp)$/i.test(n));
   if (!f) return;
-  const buf = await sharp(path.join(dir, f)).rotate().resize(300, 300, { fit: 'cover' }).jpeg({ quality: 82 }).toBuffer();
+  const buf = await sharp(path.join(dir, f)).rotate().resize(300, 300, { fit: 'cover', position: 'attention' }).jpeg({ quality: 82 }).toBuffer();
   return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
 

@@ -109,3 +109,5 @@ footer.site-foot { margin-top: 4rem; border-top: 1px solid var(--line); padding:
   .nav-links { gap: 0.8rem; font-size: var(--step--1); flex-wrap: nowrap; }
   .nav-links .btn { padding: 0.25rem 0.55rem; }
 }
+
+.frame img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
