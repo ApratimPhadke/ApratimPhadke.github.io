@@ -29,6 +29,7 @@ Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the c
 - [ ] "What I'd do next" for each flagship (not written, no data given).
 - [ ] SAR ADC / SRAM results (INL/DNL, ENOB, area, SNM...) if you have them.
 - [ ] QNX IPC latency benchmark: what was measured, board, results.
+- [ ] Teleop harness: MCU/IMU parts, how it talks to the robot, a block diagram.
 - [ ] Details for Universal Emulator, Qt tools, 7-segment PCB, microgrid inverter.
 - [ ] FREEMIND (AI/ML advisory) and Paragon Technologies: left out until you say whether and what to include.
 - [ ] Reflex deadline date is deliberately not shown.
