@@ -3,8 +3,8 @@
 Placeholders live as `# TODO` / `# CONFIRM` comments in the frontmatter of the content files (never rendered on the page) and are listed here.
 
 ## Needs a file from you
-- [ ] `public/resume-vlsi.pdf` and `public/resume-embedded.pdf` are one-line placeholders. Replace them with your resumes.
-- [ ] **Remove your phone number from both PDFs before you commit them.**
+- [ ] `public/resume-vlsi.pdf` is still a one-line placeholder. Replace it with your VLSI/DV resume, and **remove your phone number from it first** (the embedded one is done: the number was redacted from a copy).
+- [ ] Resume (Embedded) is live. Its ifm line says "ifm electronic ... Jul 2025 – May 2026" while the site says "ifm ecomatic gmbh ... completed Jun 2026". Decide which is right and make them match.
 - [ ] Project photos/screenshots into `assets/raw/<project-slug>/` (they replace the diagram on the card automatically). Humanoid photos are in `assets/raw/humanoid-arm-electronics/` (black bars cropped, a framed wall portrait blurred).
 
 ## Pick one
