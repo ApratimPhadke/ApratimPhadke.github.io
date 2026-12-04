@@ -21,6 +21,9 @@ export const site = {
   // email is assembled in the browser from these parts (see src/scripts/site.ts)
   emailUser: 'apratimphadkeprime',
   emailDomain: 'gmail.com',
+  // second (college) address, also assembled in the browser
+  email2User: 'apratim.22310657',
+  email2Domain: 'viit.ac.in',
   currently: [
     ['Open to', 'internships starting Dec 2026 – Feb 2027 · Pune preferred, also Bengaluru, Mumbai, Hyderabad'],
     ['Building', 'a QNX-guarded wearable rehab glove on Raspberry Pi 4'],

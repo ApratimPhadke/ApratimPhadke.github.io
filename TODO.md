@@ -68,4 +68,5 @@ Source key: **B3** = brief section 3 (experience), **B4** = brief section 4 (pro
 | QNX Global Hackathon 2026 | Reflex | B4, A11 |
 | #1 to #7 on flagship cards | home | display order only |
 | FIG. 1, photo N | project pages | numbering only |
+| 22310657 (inside the college email address) | contact, built in the browser | your message (college email) |
 | 404 | 404 page | HTTP status |

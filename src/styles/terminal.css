@@ -97,7 +97,7 @@
 /* ---- contact / footer ---- */
 .kv { list-style: none; padding: 0; }
 .kv li { display: flex; gap: 1rem; flex-wrap: wrap; }
-.kv .k { color: var(--amber); min-width: 6rem; }
+.kv .k { color: var(--amber); min-width: 8.5rem; }
 footer.site-foot { margin-top: 4rem; border-top: 1px solid var(--line); padding: 1.25rem 0 2.5rem; color: var(--fg-dim); font-size: var(--step--1); }
 
 /* ---- prose (about, 404) ---- */

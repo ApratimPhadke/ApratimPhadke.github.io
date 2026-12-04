@@ -5,10 +5,13 @@ import path from 'node:path';
 const siteTs = fs.readFileSync('src/data/site.ts', 'utf8');
 const user = siteTs.match(/emailUser:\s*'([^']+)'/)[1];
 const domain = siteTs.match(/emailDomain:\s*'([^']+)'/)[1];
+const user2 = siteTs.match(/email2User:\s*'([^']+)'/)[1];
+const domain2 = siteTs.match(/email2Domain:\s*'([^']+)'/)[1];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const forbidden = [
   [/TODO|CONFIRM/, 'placeholder marker'],
   [new RegExp(esc(user) + '@' + esc(domain), 'i'), 'plaintext email'],
+  [new RegExp(esc(user2) + '@' + esc(domain2), 'i'), 'plaintext college email'],
   [/\+\d{2}[\s-]?\d{5}[\s-]?\d{5}|\b\d{10}\b/, 'phone-like number'],
   [/\b(date of birth|DOB)\b/i, 'date of birth'],
 ];
