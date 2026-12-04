@@ -66,6 +66,7 @@ Source key: **B3** = brief section 3 (experience), **B4** = brief section 4 (pro
 | RV32IM, ARM Cortex-M, AMBA APB, I2C, SPI, UART, STM32, CAN | skills | resume (s4) |
 | Raspberry Pi 4 | Reflex, Currently strip | B4, A12 |
 | QNX Global Hackathon 2026 | Reflex | B4, A11 |
+| 1,000,000 baud; bus scan IDs 0-20 (not shown in text); 3400 steps/s; 360.879 deg, 360.791 deg; ID 1 | VRMTS page | VRMTS terminal screenshots you supplied |
 | #1 to #7 on flagship cards | home | display order only |
 | FIG. 1, photo N | project pages | numbering only |
 | 22310657 (inside the college email address) | contact, built in the browser | your message (college email) |

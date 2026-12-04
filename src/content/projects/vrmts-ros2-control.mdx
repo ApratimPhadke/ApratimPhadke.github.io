@@ -12,6 +12,9 @@ spec:
   interfaces: CAN (SocketCAN), Modbus RTU
   tools: ros2_control
   status: In use at Vector Robotics. Source is private.
+verification:
+  - "ST3215 bring-up on a Waveshare Bus Servo Adapter: the bus scan found the servo at ID 1 (1,000,000 baud)"
+  - "Max-speed full-circle test (3400 steps/s): moved 360.879 deg left and 360.791 deg right"
 related: [humanoid-arm-electronics]
 ---
 import BlockDiagram from '../../components/BlockDiagram.astro';
@@ -22,7 +25,7 @@ The company's robots use motors on CAN and a servo drive on Modbus RTU, and all 
 
 ## What I built
 
-- **VRMTS:** a Linux motor-control and debugging CLI. It is now the company-standard bring-up and debugging tool.
+- **VRMTS (Vector Robotics Motor Testing Suite):** a Linux motor-control and debugging CLI with an interactive terminal menu (Test Motor, Motor ID Config, Info). It is now the company-standard bring-up and debugging tool.
 - **`vrmts_hardware`:** a ros2_control plugin for RobStride RS02/RS04 (also Feetech ST3215).
 - **SocketCAN driver:** a C++ SocketCAN driver for RobStride actuators.
 - **Modbus RTU CLI:** a Linux CLI for the Leadshine ELD2-RS7010 servo drive, with multiple operating modes and no extra MCU.

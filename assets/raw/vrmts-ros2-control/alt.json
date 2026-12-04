@@ -1,0 +1,6 @@
+{
+  "01-main-menu.jpg": "VRMTS terminal menu showing the working servo ID and port status, with options Test Motor, Motor ID Config, Info and Quit",
+  "02-welcome-splash.jpg": "VRMTS welcome screen: block-letter VRMTS logo and the text 'Vector Robotics Motor Testing Suite'",
+  "03-adapter-connect-and-scan.jpg": "VRMTS start-up: hardware and OS requirements for a Waveshare Bus Servo Adapter with an ST3215 servo, the serial port opening at 1,000,000 baud, and the bus scan finding the servo at ID 1",
+  "04-test-motor-commands.jpg": "VRMTS Test Motor screen listing rotate, speed, acceleration, ID and torque commands, then a max-speed full-circle left and right run that moved 360.879 and 360.791 degrees"
+}
