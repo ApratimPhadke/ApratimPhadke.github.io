@@ -1,0 +1,33 @@
+---
+title: duke390dash, a DIY CAN logger and OBD tool for a KTM Duke 390
+command: duke390dash
+tagline: ESP32 tapped into the bike's diagnostic connector; logs the CAN bus to a web dashboard.
+tracks: [firmware]
+flagship: true
+order: 5
+diagram: duke
+og: true
+spec:
+  platform: ESP32 + CJMCU-2551 CAN transceiver
+  interfaces: CAN via the 4-wire diagnostic connector
+  tools: ESP32, web dashboard
+  status: Built with Sushant Katkar
+  repo: https://github.com/ApratimPhadke/duke390dash
+related: []
+---
+import BlockDiagram from '../../components/BlockDiagram.astro';
+
+## Problem
+
+Get the bike's CAN traffic and faults off the diagnostic connector and onto a screen.
+
+## What I built
+
+An ESP32 with a CJMCU-2551 transceiver tapped into the bike's 4-wire diagnostic connector. It logs the bus to a web dashboard and flags faults at key-on. It talks to the Bosch Motronic ECU and the Bosch 9MB ABS module. Built with Sushant Katkar.
+
+## How it works
+
+<figure class="fig">
+  <BlockDiagram name="duke" />
+  <figcaption>FIG. 1  duke390dash signal path.</figcaption>
+</figure>

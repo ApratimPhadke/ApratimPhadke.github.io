@@ -1,0 +1,37 @@
+---
+title: VRMTS and a ros2_control hardware interface
+command: vrmts
+tagline: Linux motor tooling that became the company-standard motor debugging tool.
+tracks: [robotics, linux]
+flagship: true
+order: 4
+diagram: vrmts
+og: true
+spec:
+  platform: Linux (userspace)
+  interfaces: CAN (SocketCAN), Modbus RTU
+  tools: ros2_control
+  status: In use at Vector Robotics. Source is private.
+related: [humanoid-arm-electronics]
+---
+import BlockDiagram from '../../components/BlockDiagram.astro';
+
+## Problem
+
+The company's robots use motors on CAN and a servo drive on Modbus RTU, and all of them need to be driven and debugged from Linux.
+
+## What I built
+
+- **VRMTS:** a Linux motor-control and debugging CLI. It became the company's standard motor debugging tool.
+- **`vrmts_hardware`:** a ros2_control hardware-interface plugin for Feetech ST3215 and RobStride RS02 CAN motors.
+- **SocketCAN library:** a userspace SocketCAN library for RobStride actuators.
+- **Modbus RTU CLI:** a Linux CLI for the Leadshine ELD2-RS7010 servo drive, with multiple operating modes and no extra MCU.
+
+## How it works
+
+<figure class="fig">
+  <BlockDiagram name="vrmts" />
+  <figcaption>FIG. 1  Linux motor tooling (company code, private).</figcaption>
+</figure>
+
+This is company code, so I describe it here rather than link source.

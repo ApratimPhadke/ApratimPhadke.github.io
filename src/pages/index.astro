@@ -1,0 +1,137 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Heading from '../components/Heading.astro';
+import ProjectShot from '../components/ProjectShot.astro';
+import { site, skills, trackLabels } from '../data/site';
+import { headshot } from '../lib/images';
+
+const all = await getCollection('projects');
+const flagships = all.filter((p) => p.data.flagship).sort((a, b) => a.data.order - b.data.order);
+const others = all.filter((p) => !p.data.flagship).sort((a, b) => a.data.order - b.data.order);
+const exp = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const expRendered = await Promise.all(exp.map(async (e) => ({ e, Content: (await render(e)).Content })));
+const photo = headshot();
+const slugTitle = Object.fromEntries(all.map((p) => [p.id, p.data.title]));
+const flag = (t: string) => `--${t}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  jobTitle: site.jobTitle,
+  sameAs: [site.github, site.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Vishwakarma Institute of Information Technology' },
+};
+---
+<Base title={`${site.name} | Embedded systems, robotics & silicon`} description={`${site.headline} ${site.subline}`} jsonLd={jsonLd}>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-h" style="padding-top:1.75rem">
+      <div>
+        <p class="ps1" style="margin:0">apratim@pune:~$ whoami<span class="cursor" aria-hidden="true"></span></p>
+        <h1 id="hero-h">{site.headline}</h1>
+        <p class="sub">{site.subline}</p>
+        <dl class="neofetch">
+          <dt>name</dt><dd>{site.name}</dd>
+          <dt>role</dt><dd>{site.role}</dd>
+          <dt>where</dt><dd>{site.location}</dd>
+          <dt>stack</dt><dd>{site.stack}</dd>
+          <dt>links</dt><dd><a href={site.github}>github</a> · <a href={site.linkedin}>linkedin</a></dd>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="/resume.pdf">Resume</a>
+          <a class="btn" href={site.github}>GitHub</a>
+          <a class="btn" href={site.linkedin}>LinkedIn</a>
+          <a class="btn" href="#contact" data-mail="link" data-u={site.emailUser} data-d={site.emailDomain}>Email</a>
+        </div>
+      </div>
+      <div class="frame">
+        {photo
+          ? <Image src={photo} alt="Portrait of Apratim Phadke" width={480} loading="eager" />
+          : <div class="placeholder-photo" role="img" aria-label="Monogram AP, placeholder for portrait">AP</div>}
+        <div class="cap">{site.name}, {site.location}</div>
+      </div>
+    </section>
+
+    <div class="currently" aria-label="Currently">
+      {site.currently.map(([k, v]) => <p><b>{k}:</b> {v}</p>)}
+    </div>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <Heading cmd="ls projects/" id="projects-h" />
+      <ul class="chips" aria-label="Filter projects by area">
+        <li class="chips-js"><button class="chip" type="button" data-filter="all" aria-pressed="true">--all</button></li>
+        {Object.entries(trackLabels).map(([k, label]) => (
+          <li class="chips-js"><button class="chip" type="button" data-filter={k} aria-pressed="false" title={label}>{flag(k)}</button></li>
+        ))}
+      </ul>
+      <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+      <h3 class="dim" style="font-weight:400;color:var(--fg-dim)">flagship/</h3>
+      <div class="cards">
+        {flagships.map((p) => (
+          <article class="card" data-tracks={p.data.tracks.join(' ')}>
+            <div class="titlebar"><span>~/projects/{p.data.command ?? p.id}</span><span>#{p.data.order}</span></div>
+            <div class="shot"><ProjectShot slug={p.id} title={p.data.title} diagram={p.data.diagram} /></div>
+            <div class="body">
+              <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+              <p>{p.data.tagline}</p>
+              <div class="tags">{p.data.tracks.map((t) => <span>{flag(t)}</span>)}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <h3 style="font-weight:400;color:var(--fg-dim)">more/</h3>
+      <ul class="ls">
+        {others.map((p) => (
+          <li data-tracks={p.data.tracks.join(' ')}>
+            <a class="row" href={`/projects/${p.id}/`}>
+              <span class="name">{p.data.command ?? p.id}</span>
+              <span class="desc">{p.data.tagline}</span>
+              <span class="st">{p.data.spec.status ?? p.data.tracks.map(flag).join(' ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <Heading cmd="cat experience.log" id="exp-h" />
+      <ol class="log">
+        {expRendered.map(({ e, Content }) => (
+          <li>
+            <div><span class="stamp">[{e.data.stamp ?? '----'}]</span> <span class="org">{e.data.short}</span>: {e.data.role}</div>
+            <p class="meta">{e.data.org} · {e.data.location}{e.data.dates ? ` · ${e.data.dates}` : ''}</p>
+            <Content />
+          </li>
+        ))}
+      </ol>
+      <p class="dim">{site.leadership}. {site.education}, graduating {site.grad}. CGPA {site.cgpa}.</p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <Heading cmd="cat skills.txt" id="skills-h" />
+      <dl class="skills">
+        {skills.map((s) => (
+          <>
+            <dt>{s.label}</dt>
+            <dd>{s.items}{s.see && (
+              <span class="seen">seen in: {s.see.map((id, i) => <><a href={`/projects/${id}/`}>{id}</a>{i < s.see!.length - 1 ? ', ' : ''}</>)}</span>
+            )}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <Heading cmd="cat contact.txt" id="contact-h" />
+      <ul class="kv">
+        <li><span class="k">email</span><a href="#contact" data-mail="text" data-u={site.emailUser} data-d={site.emailDomain}><noscript>{site.emailUser} [at] {site.emailDomain.replace('.', ' [dot] ')}</noscript></a></li>
+        <li><span class="k">github</span><a href={site.github}>github.com/ApratimPhadke</a></li>
+        <li><span class="k">linkedin</span><a href={site.linkedin}>linkedin.com/in/apratimphadke</a></li>
+        <li><span class="k">resume</span><a href="/resume.pdf">resume.pdf</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+title: Industrial humanoid arm electronics & safety system
+command: humanoid-arm
+tagline: Arm electronics and a whole-robot fault reaction for an industrial humanoid.
+tracks: [robotics, firmware]
+flagship: true
+order: 1
+diagram: humanoid
+og: true
+spec:
+  platform: Vicharak Axon SBC (Python) + ESP32/STM32 CAN layer
+  interfaces: CAN (RobStride USB-CAN adapter, CJMCU-2551 transceivers)
+  tools: Python, RobStride RS04 and RS02 actuators
+  status: Built for the industrial humanoid at Vector Robotics
+  # TODO: no public repo (company work). Do not add one.
+related: [vrmts-ros2-control]
+---
+import BlockDiagram from '../../components/BlockDiagram.astro';
+
+## Problem
+
+Driving every arm motor straight from a USB-to-CAN adapter exposes the arms to back-EMF and to sudden failures. The whole robot also needs one defined, safe behaviour when any single motor faults.
+
+## What I built
+
+- **Shoulders:** 2x RobStride RS04 on the RobStride USB-CAN adapter, driven by a Python program on a Vicharak Axon SBC.
+- **Joints:** RS02 actuators daisy-chained per arm behind an ESP32/STM32 + CJMCU-2551 layer, so the arms are not run purely from USB-to-CAN.
+- **Power:** a 12 V rail (48 -> 12 V DC-DC) for the gripper and neck servos.
+- **Fault reaction for the whole robot:** on any motor fault, every arm stops, all arms return home slowly together, and the robot holds until an operator clears the fault.
+
+## How it works
+
+<figure class="fig">
+  <BlockDiagram name="humanoid" />
+  <figcaption>FIG. 1  Arm electronics and fault reaction (simplified).</figcaption>
+</figure>

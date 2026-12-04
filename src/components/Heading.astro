@@ -1,0 +1,5 @@
+---
+interface Props { cmd: string; id?: string; as?: 'h1' | 'h2' }
+const { cmd, id, as: Tag = 'h2' } = Astro.props;
+---
+<Tag class="prompt-h" id={id}><span class="ps1" aria-hidden="true">apratim@pune:~$</span> <span class="cmd">{cmd}</span></Tag>

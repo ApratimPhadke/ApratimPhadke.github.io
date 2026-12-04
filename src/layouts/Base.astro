@@ -1,0 +1,64 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/terminal.css';
+import '../styles/datasheet.css';
+import SEO from '../components/SEO.astro';
+import { site } from '../data/site';
+interface Props { title: string; description: string; image?: string; type?: string; noindex?: boolean; jsonLd?: object }
+const { title, description, image, type, noindex, jsonLd } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0e0b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <SEO {title} {description} {image} {type} {noindex} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>
+      (function () {
+        var t = 'dark';
+        try {
+          var s = localStorage.getItem('theme');
+          if (s === 'light' || s === 'dark') t = s;
+          else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+        } catch (e) {}
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap bar">
+        <a class="brand" href="/">{site.handle}:~$</a>
+        <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">menu</button>
+        <nav id="nav" class="nav-links" aria-label="Main">
+          <a href="/#projects">projects</a>
+          <a href="/#experience">experience</a>
+          <a href="/#skills">skills</a>
+          <a href="/about/">about</a>
+          <a href="/#contact">contact</a>
+          <a class="btn" href="/resume.pdf">Resume</a>
+          <button class="btn" type="button" id="theme-toggle" aria-label="Switch colour theme">theme</button>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>© {site.name}. Plain HTML, almost no JavaScript. Source on <a href={site.github}>GitHub</a>.</p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

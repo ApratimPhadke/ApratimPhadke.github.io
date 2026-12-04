@@ -1,0 +1,39 @@
+/* Design tokens. Every colour on the site comes from here.
+   scripts/contrast.mjs parses this file and checks WCAG AA for each pair. */
+:root {
+  /* dark terminal (default) */
+  --bg: #0a0e0b;
+  --bg-2: #121a14;
+  --line: #34453a; /* decorative borders */
+  --ctl: #62806b; /* borders of interactive controls (3:1) */
+  --fg: #dce7df;
+  --fg-dim: #a6b8ab;
+  --accent: #4ee07f; /* phosphor green: prompts, links */
+  --amber: #f2b84b; /* highlights */
+  --on-accent: #06100a; /* text on accent-filled buttons */
+  --focus: #f2b84b;
+
+  --font: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(1.55rem, 5.6vw, 2.25rem);
+  --gutter: 16px;
+  --measure: 66ch;
+  --wide: 64rem;
+}
+
+:root[data-theme='light'] {
+  /* paper terminal */
+  --bg: #f6f3e9;
+  --bg-2: #ebe7d8;
+  --line: #8f8a77;
+  --ctl: #8f8a77;
+  --fg: #1a211c;
+  --fg-dim: #46524b;
+  --accent: #0a6a2d;
+  --amber: #854d00;
+  --on-accent: #f6f3e9;
+  --focus: #854d00;
+}

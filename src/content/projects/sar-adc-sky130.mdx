@@ -1,0 +1,29 @@
+---
+title: 8-bit SAR ADC, RTL to GDS on Sky130
+command: sar-adc
+tagline: An 8-bit SAR ADC taken from a SystemVerilog model through routing and DRC/LVS.
+tracks: [silicon]
+flagship: true
+order: 6
+diagram: sar
+og: true
+spec:
+  platform: Sky130 (open PDK)
+  tools: SystemVerilog, KLayout
+  status: Flow run through routing and DRC/LVS
+  # CONFIRM: DRC/LVS clean?
+  # TODO: repo URL; add measured results (INL/DNL, ENOB, area) if I have them
+related: [lna-sky130, sram-6t]
+---
+import BlockDiagram from '../../components/BlockDiagram.astro';
+
+## What I built
+
+An 8-bit SAR ADC, validated first as a SystemVerilog model, then carried through synthesis, floorplanning in KLayout, routing, and DRC/LVS on Sky130.
+
+## How it works
+
+<figure class="fig">
+  <BlockDiagram name="sar" />
+  <figcaption>FIG. 1  RTL-to-GDS flow on Sky130.</figcaption>
+</figure>
