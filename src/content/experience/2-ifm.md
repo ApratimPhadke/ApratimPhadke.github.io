@@ -8,6 +8,7 @@ dates: Completed Jun 2026
 kpis:
   - value: "Dual"
     label: "camera RTSP streaming benchmarked on the aarch64 CR1204"
+photos: ["ifm-cr1204-benchmark"]
 order: 2
 ---
 <div class="grps">

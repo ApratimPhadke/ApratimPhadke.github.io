@@ -1,0 +1,6 @@
+{
+  "01-dual-stream-menu.jpg": "The ifm CR1204 display showing the Dual-Stream Telemetry System menu with Operate (live dual view and background logging) and Analyse (on-device CSV telemetry graphs), connected by Ethernet to a laptop running a terminal",
+  "02-camera-feed-on-display.jpg": "The CR1204 display showing a live camera feed, with the laptop terminal beside it connected over Ethernet",
+  "03-data-export-ready.jpg": "The CR1204 display on a 'Data Export Ready' screen telling the user to open a browser on the host PC to download the benchmark data, next to a laptop showing a live process list",
+  "04-data-export-with-laptop.jpg": "The same Data Export Ready screen from another angle, with the laptop terminal showing system load and running services"
+}

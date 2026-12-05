@@ -1,0 +1,32 @@
+---
+title: Camera benchmarking on the ifm ecomatDisplay CR1204
+command: ifm-cr1204
+tagline: Dual-camera RTSP streaming benchmark with live telemetry on an aarch64 embedded Linux display.
+tracks: [linux]
+order: 7
+galleryFit: cover
+stats:
+  - value: "Dual"
+    label: "camera RTSP streaming"
+  - value: "aarch64"
+    label: "ifm ecomatDisplay CR1204"
+  - value: "Jun 2026"
+    label: "industry project completed"
+spec:
+  platform: ifm ecomatDisplay CR1204 (aarch64, embedded Linux)
+  interfaces: RTSP camera streams, Ethernet
+  tools: GStreamer, Python, CODESYS
+  status: Completed Jun 2026 (industry project, ifm ecomatic gmbh, Essen, remote)
+related: []
+---
+
+## What I built
+
+- **Benchmarking setup:** dual-camera RTSP streaming on the aarch64 CR1204, with real-time CPU, memory and network telemetry.
+- **Optimised decoding:** multithreaded GStreamer pipelines and direct framebuffer rendering.
+- **Root-cause debugging:** traced a framebuffer stride fault and an ARP conflict that were causing network drops.
+- **HMI:** I also programmed the CR1204 HMI in CODESYS.
+
+## What the photos show
+
+The on-device menu offers two modes: Operate (live dual view and background logging) and Analyse (on-device CSV telemetry graphs). A Data Export screen then serves the benchmark data to a browser on the host PC, and a plotting script on the laptop graphs it.
