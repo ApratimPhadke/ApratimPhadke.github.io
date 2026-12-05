@@ -7,6 +7,14 @@ flagship: true
 order: 7
 diagram: duke
 og: true
+metric: "ESP32 + CJMCU-2551 on a 4-wire connector"
+stats:
+  - value: "4-wire"
+    label: "diagnostic connector tapped"
+  - value: "ESP32"
+    label: "logger and web dashboard"
+  - value: "ECU + ABS"
+    label: "Bosch Motronic and 9MB read over CAN"
 spec:
   platform: ESP32 + CJMCU-2551 CAN transceiver
   interfaces: CAN via the 4-wire diagnostic connector

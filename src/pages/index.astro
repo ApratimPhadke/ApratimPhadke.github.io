@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Heading from '../components/Heading.astro';
 import ProjectShot from '../components/ProjectShot.astro';
+import Stats from '../components/Stats.astro';
 import { site, skills, trackLabels } from '../data/site';
 import { headshot } from '../lib/images';
 
@@ -60,6 +61,14 @@ const jsonLd = {
       {site.currently.map(([k, v]) => <p><b>{k}:</b> {v}</p>)}
     </div>
 
+    <ul class="kpis" aria-label="Highlights">
+      <li><a href="#experience"><span class="v">4</span><span class="l">humanoids assembled and deployed (3 domestic, 1 industrial)</span></a></li>
+      <li><a href="#experience"><span class="v">3</span><span class="l">customer field deployments</span></a></li>
+      <li><a href="/projects/teleop-harness/"><span class="v">1/4</span><span class="l">teleop harness production cost</span></a></li>
+      <li><a href="/projects/ronan/"><span class="v">99.89%</span><span class="l">RONAN branch prediction accuracy</span></a></li>
+      <li><a href="/projects/mos6502/"><span class="v">87/87 · 18/18</span><span class="l">mos6502 tests passed · mutants caught</span></a></li>
+    </ul>
+
     <section id="projects" aria-labelledby="projects-h">
       <Heading cmd="ls projects/" id="projects-h" />
       <ul class="chips" aria-label="Filter projects by area">
@@ -74,9 +83,10 @@ const jsonLd = {
         {flagships.map((p) => (
           <article class="card" data-tracks={p.data.tracks.join(' ')}>
             <div class="titlebar"><span>~/projects/{p.data.command ?? p.id}</span><span>#{p.data.order}</span></div>
-            <div class="shot"><ProjectShot slug={p.id} title={p.data.title} diagram={p.data.diagram} /></div>
+            <div class="shot"><ProjectShot slug={p.id} title={p.data.title} diagram={p.data.diagram} cover={p.data.cover} /></div>
             <div class="body">
               <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+              {p.data.metric && <p class="metric">{p.data.metric}</p>}
               <p>{p.data.tagline}</p>
               <div class="tags">{p.data.tracks.map((t) => <span>{flag(t)}</span>)}</div>
             </div>
@@ -104,6 +114,7 @@ const jsonLd = {
           <li>
             <div><span class="stamp">[{e.data.stamp ?? '----'}]</span> <span class="org">{e.data.short}</span>: {e.data.role}</div>
             <p class="meta">{e.data.org} · {e.data.location}{e.data.dates ? ` · ${e.data.dates}` : ''}</p>
+            {e.data.kpis.length > 0 && <Stats items={e.data.kpis} label="Key figures" />}
             <Content />
           </li>
         ))}
@@ -118,7 +129,7 @@ const jsonLd = {
         {skills.map((s) => (
           <>
             <dt>{s.label}</dt>
-            <dd>{s.items}{s.see && (
+            <dd><ul class="chiprow">{s.items.split(/,\s+|;\s+/).map((c) => <li>{c}</li>)}</ul>{s.see && (
               <span class="seen">seen in: {s.see.map((id, i) => <><a href={`/projects/${id}/`}>{id}</a>{i < s.see!.length - 1 ? ', ' : ''}</>)}</span>
             )}</dd>
           </>

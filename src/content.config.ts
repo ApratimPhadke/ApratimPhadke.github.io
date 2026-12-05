@@ -24,6 +24,9 @@ const projects = defineCollection({
     verification: z.array(z.string()).default([]),
     related: z.array(z.string()).default([]),
     og: z.boolean().default(false),
+    metric: z.string().optional(), // one-line headline on the home card
+    cover: z.enum(['auto', 'diagram']).default('auto'), // 'diagram' keeps the block diagram on the card even when photos exist
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
   }),
 });
 
@@ -37,6 +40,7 @@ const experience = defineCollection({
     stamp: z.string().optional(), // e.g. 2026-06
     dates: z.string().optional(), // shown under the heading
     order: z.number(),
+    kpis: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
   }),
 });
 

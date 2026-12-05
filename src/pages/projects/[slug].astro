@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import BlockDiagram from '../../components/BlockDiagram.astro';
+import Stats from '../../components/Stats.astro';
 import { imagesFor } from '../../lib/images';
 import { trackLabels } from '../../data/site';
 
@@ -29,6 +30,8 @@ const desc = `${d.title}. ${d.tagline}`;
     <h2 style="margin:0;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-size:1rem;border:0">Name</h2>
     <h1>{d.title}</h1>
     <p class="tagline">{d.tagline}</p>
+
+    {d.stats.length > 0 && (<><h2>Key specifications</h2><Stats items={d.stats} /></>)}
 
     <h2>Synopsis</h2>
     <dl class="spec">

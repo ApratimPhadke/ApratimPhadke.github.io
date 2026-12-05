@@ -111,3 +111,59 @@ footer.site-foot { margin-top: 4rem; border-top: 1px solid var(--line); padding:
 }
 
 .frame img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+
+/* ===== visual layer: figures, KPI strips, chips, groups ===== */
+
+/* key-figure tiles (project pages, experience) */
+.stats { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.6rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 40rem) { .stats { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); } }
+.stats li { margin: 0; border: 1px solid var(--line); border-top: 2px solid var(--amber); background: var(--bg-2); padding: 0.6rem 0.75rem 0.7rem; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.stats .v { color: var(--amber); font-weight: 700; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
+.stats .l { color: var(--fg-dim); font-size: var(--step--1); line-height: 1.4; }
+
+/* home KPI strip */
+.kpis { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 52rem) { .kpis { grid-template-columns: repeat(5, 1fr); } }
+.kpis li { margin: 0; }
+.kpis a { display: flex; flex-direction: column; gap: 0.2rem; height: 100%; padding: 0.7rem 0.75rem; border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--bg-2); text-decoration: none; color: var(--fg); }
+.kpis a:hover { border-color: var(--accent); }
+.kpis .v { color: var(--accent); font-weight: 700; font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+.kpis .l { color: var(--fg-dim); font-size: var(--step--1); line-height: 1.4; }
+.kpis li:last-child:nth-child(odd) { grid-column: span 2; }
+@media (min-width: 52rem) { .kpis li:last-child:nth-child(odd) { grid-column: auto; } }
+
+/* card headline metric */
+.card .metric { color: var(--amber); font-size: var(--step--1); font-weight: 700; margin: 0; }
+
+/* experience groups as columns */
+.log .grps { display: grid; gap: 0.75rem; grid-template-columns: 1fr; margin: 0.75rem 0 0.5rem; }
+@media (min-width: 52rem) { .log .grps { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+.log .grp { border: 1px solid var(--line); background: var(--bg-2); padding: 0.1rem 0.9rem 0.6rem; counter-increment: grp; }
+.grps { counter-reset: grp; }
+.log .grp h3 { margin: 0.7rem 0 0.4rem; color: var(--accent); }
+.log .grp h3::before { content: '0' counter(grp) ' '; color: var(--amber); }
+.log .grp ul { margin: 0; padding-left: 1.1rem; }
+
+/* skills as chips */
+.chiprow { list-style: none; padding: 0; margin: 0 0 0.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chiprow li { margin: 0; border: 1px solid var(--ctl); padding: 0.1rem 0.55rem; background: var(--bg-2); }
+.skills dd { margin-bottom: 0.9rem; }
+
+/* project pages: "- **Label:** text" bullets become cards */
+.man .desc ul:has(> li > strong:first-child) { list-style: none; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .man .desc ul:has(> li > strong:first-child) { grid-template-columns: 1fr 1fr; } }
+.man .desc ul:has(> li > strong:first-child) > li { margin: 0; border: 1px solid var(--line); border-left: 2px solid var(--accent); background: var(--bg-2); padding: 0.55rem 0.8rem 0.65rem; }
+.man .desc ul:has(> li > strong:first-child) > li > strong:first-child { display: block; color: var(--accent); margin-bottom: 0.15rem; }
+.man .desc, .man .ver, .man .see { max-width: none; }
+.man .desc > p, .man .desc > h2 { max-width: var(--measure); }
+
+/* process flow strip */
+.flow { list-style: none; counter-reset: step; padding: 0; margin: 1rem 0 1.25rem; display: grid; gap: 0.5rem; grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .flow { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.9rem; } }
+.flow li { margin: 0; position: relative; border: 1px solid var(--line); background: var(--bg-2); padding: 0.55rem 0.7rem 0.6rem; counter-increment: step; }
+.flow li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--amber); font-weight: 700; font-size: var(--step--1); }
+.flow li:not(:last-child)::after { content: '->'; position: absolute; color: var(--accent); font-weight: 700; left: 50%; bottom: -1.05rem; transform: translateX(-50%) rotate(90deg); line-height: 1; }
+@media (min-width: 52rem) { .flow li:not(:last-child)::after { left: auto; right: -0.85rem; bottom: auto; top: 50%; transform: translateY(-50%); } }
+
+/* verification as ledger */
+.ver li { padding: 0.35rem 0.6rem; border-left: 2px solid var(--accent); background: var(--bg-2); margin-bottom: 0.4rem; }

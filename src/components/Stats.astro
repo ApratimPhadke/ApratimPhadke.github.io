@@ -1,0 +1,9 @@
+---
+interface Props { items: { value: string; label: string }[]; label?: string }
+const { items, label = 'Key figures' } = Astro.props;
+---
+{items.length > 0 && (
+  <ul class="stats" aria-label={label}>
+    {items.map((s) => (<li><span class="v">{s.value}</span><span class="l">{s.label}</span></li>))}
+  </ul>
+)}

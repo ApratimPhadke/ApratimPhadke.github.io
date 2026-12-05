@@ -7,6 +7,17 @@ flagship: true
 order: 4
 diagram: kronos
 og: true
+metric: "PendSV · MPU · DWT · EDF"
+cover: diagram
+stats:
+  - value: "PendSV"
+    label: "context switching"
+  - value: "MPU"
+    label: "task isolation"
+  - value: "DWT"
+    label: "cycle profiling"
+  - value: "EDF"
+    label: "scheduling"
 spec:
   platform: STM32F407 (Cortex-M4); ported to a TI LaunchPad
   tools: IAR Embedded Workbench 9.70.4, DWT cycle counter, MPU

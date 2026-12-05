@@ -7,6 +7,17 @@ flagship: true
 order: 3
 diagram: mos6502
 og: true
+metric: "87/87 tests · 18/18 mutants · 96,241,367 cycles"
+cover: diagram
+stats:
+  - value: "87/87"
+    label: "unit tests (ctest) pass"
+  - value: "18/18"
+    label: "mutants caught"
+  - value: "96,241,367"
+    label: "cycles to the Klaus Dormann success trap"
+  - value: "424.1 MHz"
+    label: "emulated (bench_cpu)"
 spec:
   platform: C++20 (CMake presets; GCC 13 and Clang 22)
   interfaces: run6502 CLI

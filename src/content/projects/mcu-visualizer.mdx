@@ -4,6 +4,11 @@ command: mcu-visualizer
 tagline: Real-time memory and execution tracker for microcontrollers.
 tracks: [tools, firmware]
 order: 19
+stats:
+  - value: "< 1 KB"
+    label: "target-side instrumentation overhead (README)"
+  - value: "ELF"
+    label: "memory layout from the compiled binary"
 spec:
   platform: Host GUI (Python, PyQt6) with a C++ core; Arduino-style target library
   interfaces: Serial
