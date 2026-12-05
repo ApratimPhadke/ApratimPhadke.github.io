@@ -40,7 +40,7 @@ const mid = `arrow-${name}-${id}`;
   </defs>
   {groups.map((g) => (
     <g>
-      <rect class="node k-note" x={g.x} y={g.y} width={g.w} height={g.h} rx="2" />
+      <rect class="node k-note" x={g.x} y={g.y} width={g.w} height={g.h} rx="8" />
       <text class="sub" x={g.x + 10} y={g.y + 17}>{g.title}</text>
     </g>
   ))}
@@ -52,7 +52,7 @@ const mid = `arrow-${name}-${id}`;
   ); })}
   {boxes.map((b) => (
     <g>
-      <rect class={`node k-${b.kind ?? 'plain'}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="2" />
+      <rect class={`node k-${b.kind ?? 'plain'}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="8" />
       {b.lines.map((t, i) => (
         <text x={b.x + b.w / 2} y={cy(b) + (i - (b.lines.length - 1) / 2) * LH + 4.5} text-anchor="middle" class={i > 0 && b.lines.length === 2 && b.kind !== 'note' ? 'sub' : undefined}>{t}</text>
       ))}

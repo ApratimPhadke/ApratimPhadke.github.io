@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { imagesFor } from '../lib/images';
+interface Props { slugs: string[] }
+const { slugs } = Astro.props;
+const items = slugs.flatMap((slug) => imagesFor(slug).map((p) => ({ slug, ...p })));
+---
+{items.length > 0 && (
+  <ul class="strip" aria-label="Photos of the hardware">
+    {items.map((p) => (
+      <li><a href={`/projects/${p.slug}/`}><Image src={p.src} alt={p.alt} widths={[240, 480]} sizes="(min-width: 52rem) 12rem, 45vw" /></a></li>
+    ))}
+  </ul>
+)}

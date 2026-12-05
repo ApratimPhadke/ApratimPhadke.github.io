@@ -12,15 +12,15 @@ stats:
   - value: "8-bit"
     label: "SAR ADC"
   - value: "UVM"
-    label: "on Aldec Riviera-PRO"
+    label: "testbench for the control FSM, on VCS and Riviera-PRO"
   - value: "Sky130"
     label: "RTL through routing and DRC/LVS"
 spec:
   platform: Sky130 (open PDK)
-  tools: SystemVerilog, UVM, Aldec Riviera-PRO, KLayout, Cadence Virtuoso
+  tools: SystemVerilog, UVM, Synopsys VCS, Aldec Riviera-PRO, KLayout, Cadence Virtuoso
   status: RTL taken through synthesis, floorplanning, routing and DRC/LVS
   # CONFIRM: DRC/LVS clean?
-  # TODO: list the actual UVM components (sequencer, driver, monitor, scoreboard, coverage, ...) and draw the testbench as an SVG once listed.
+  # TODO: list the actual UVM components of the control-FSM testbench (sequencer, driver, monitor, scoreboard, coverage, ...) and draw the testbench as an SVG once listed.
   # TODO: repo URL; add measured results (INL/DNL, ENOB, area) if I have them
 related: [lna-sky130, sram-6t]
 ---
@@ -32,7 +32,7 @@ An 8-bit SAR ADC, validated first as a SystemVerilog model, then taken through s
 
 ## UVM verification
 
-I built a UVM environment for the SAR ADC and simulated it on Aldec Riviera-PRO.
+I built a UVM testbench for the SAR ADC control FSM and ran it on Synopsys VCS and Aldec Riviera-PRO.
 
 ## How it works
 

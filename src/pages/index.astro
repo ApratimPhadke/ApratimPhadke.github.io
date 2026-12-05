@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Heading from '../components/Heading.astro';
 import ProjectShot from '../components/ProjectShot.astro';
 import Stats from '../components/Stats.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
 import { site, skills, trackLabels } from '../data/site';
 import { headshot } from '../lib/images';
 
@@ -114,6 +115,7 @@ const jsonLd = {
           <li>
             <div><span class="stamp">[{e.data.stamp ?? '----'}]</span> <span class="org">{e.data.short}</span>: {e.data.role}</div>
             <p class="meta">{e.data.org} · {e.data.location}{e.data.dates ? ` · ${e.data.dates}` : ''}</p>
+            {e.data.photos.length > 0 && <PhotoStrip slugs={e.data.photos} />}
             {e.data.kpis.length > 0 && <Stats items={e.data.kpis} label="Key figures" />}
             <Content />
           </li>

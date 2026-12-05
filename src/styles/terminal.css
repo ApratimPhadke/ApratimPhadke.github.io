@@ -167,3 +167,31 @@ footer.site-foot { margin-top: 4rem; border-top: 1px solid var(--line); padding:
 
 /* verification as ledger */
 .ver li { padding: 0.35rem 0.6rem; border-left: 2px solid var(--accent); background: var(--bg-2); margin-bottom: 0.4rem; }
+
+/* ===== rounder boxes ===== */
+.btn, .chip, .chiprow li { border-radius: var(--radius-sm); }
+.card, .currently, .frame, .stats li, .kpis a, .log .grp, .flow li, .fig, .spec, .gallery a, .strip a,
+.man .desc ul:has(> li > strong:first-child) > li, .ver li, dialog.lightbox, .placeholder-photo { border-radius: var(--radius); }
+.card { overflow: hidden; }
+.frame img, .gallery img, .strip img { border-radius: calc(var(--radius) - 4px); }
+.frame { overflow: hidden; }
+.gallery a, .strip a { overflow: hidden; }
+.gallery img, .strip img { border-radius: 0; }
+.fig { overflow: hidden; }
+code { border-radius: 4px; }
+
+/* ===== photos first on project pages; photo strip in experience ===== */
+.gallery { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; }
+.gallery img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+@media (min-width: 40rem) { .gallery > a:first-child:not(:last-child) { grid-column: span 2; } }
+.gallery { align-items: start; }
+.gallery a { display: block; }
+.strip { list-style: none; padding: 0; margin: 0.9rem 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 40rem) { .strip { grid-template-columns: repeat(5, 1fr); } }
+.strip li { margin: 0; }
+.strip a { display: block; border: 1px solid var(--line); }
+.strip a:hover { border-color: var(--accent); }
+.strip img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; }
+
+.gallery.contain img { object-fit: contain; background: var(--bg); }
+.gallery.cover img { object-fit: cover; }

@@ -31,6 +31,18 @@ const desc = `${d.title}. ${d.tagline}`;
     <h1>{d.title}</h1>
     <p class="tagline">{d.tagline}</p>
 
+    {imgs.length > 0 && (
+      <>
+        <h2>Photos</h2>
+        <div class={`gallery ${d.galleryFit}`}>
+          {imgs.map((img, i) => (
+            <a href={big[i]}><Image src={img.src} alt={`${d.title}: ${img.alt}`} widths={[300, 600, 1000]} sizes="(min-width: 52rem) 28rem, 90vw" /></a>
+          ))}
+        </div>
+        <dialog class="lightbox" aria-label="Image viewer"><img alt="" /><p class="dim"></p><button class="btn" type="button">close</button></dialog>
+      </>
+    )}
+
     {d.stats.length > 0 && (<><h2>Key specifications</h2><Stats items={d.stats} /></>)}
 
     <h2>Synopsis</h2>
@@ -41,18 +53,6 @@ const desc = `${d.title}. ${d.tagline}`;
 
     <h2>Description</h2>
     <div class="desc"><Content components={{ BlockDiagram }} /></div>
-
-    {imgs.length > 0 && (
-      <>
-        <h2>Photos</h2>
-        <div class="gallery">
-          {imgs.map((img, i) => (
-            <a href={big[i]}><Image src={img.src} alt={`${d.title}: ${img.alt}`} widths={[300, 600]} sizes="12rem" /></a>
-          ))}
-        </div>
-        <dialog class="lightbox" aria-label="Image viewer"><img alt="" /><p class="dim"></p><button class="btn" type="button">close</button></dialog>
-      </>
-    )}
 
     {d.verification.length > 0 && (
       <>

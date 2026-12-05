@@ -41,7 +41,7 @@ export const trackLabels: Record<string, string> = {
 
 export const skills: { label: string; items: string; see?: string[] }[] = [
   { label: 'HDL & Verification', items: 'Verilog, SystemVerilog, UVM, cocotb, RTL simulation, waveform debugging', see: ['ronan', 'sar-adc-sky130'] },
-  { label: 'EDA', items: 'Aldec Riviera-PRO, Verilator, Cadence Virtuoso, KLayout, Sky130 PDK, ngspice, EDA Playground', see: ['sar-adc-sky130', 'lna-sky130', 'sram-6t'] },
+  { label: 'EDA', items: 'Synopsys VCS, Aldec Riviera-PRO, Verilator, Cadence Virtuoso, KLayout, Sky130 PDK, ngspice, EDA Playground', see: ['sar-adc-sky130', 'lna-sky130', 'sram-6t'] },
   { label: 'Programming', items: 'C, C++, Python, ARM Assembly, MATLAB; Git, CMake, GDB, Linux' },
   { label: 'Architecture & Protocols', items: 'RISC-V (RV32IM), ARM Cortex-M, AMBA APB, CAN/SocketCAN, Modbus RTU, I2C, SPI, UART', see: ['ronan', 'kronos-rtos', 'humanoid-arm-electronics', 'duke390dash'] },
   { label: 'Embedded & Robotics', items: 'STM32 (register-level), ESP32, RTOS internals, ROS2/ros2_control, GStreamer, PlatformIO, KiCad, Qt, CODESYS, QNX', see: ['humanoid-arm-electronics', 'vrmts-ros2-control', 'kronos-rtos', 'reflex-qnx-glove'] },

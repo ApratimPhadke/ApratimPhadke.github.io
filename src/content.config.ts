@@ -24,6 +24,7 @@ const projects = defineCollection({
     verification: z.array(z.string()).default([]),
     related: z.array(z.string()).default([]),
     og: z.boolean().default(false),
+    galleryFit: z.enum(['cover', 'contain']).default('contain'), // photos crop to fill; screenshots are shown whole
     metric: z.string().optional(), // one-line headline on the home card
     cover: z.enum(['auto', 'diagram']).default('auto'), // 'diagram' keeps the block diagram on the card even when photos exist
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
@@ -41,6 +42,7 @@ const experience = defineCollection({
     dates: z.string().optional(), // shown under the heading
     order: z.number(),
     kpis: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    photos: z.array(z.string()).default([]), // project slugs whose photos are shown as a strip
   }),
 });
 

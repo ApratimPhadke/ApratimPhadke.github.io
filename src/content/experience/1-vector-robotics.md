@@ -13,6 +13,7 @@ kpis:
     label: "customer field deployments"
   - value: "1/4"
     label: "teleop harness production cost"
+photos: ["humanoid-arm-electronics", "teleop-harness"]
 order: 1
 ---
 <div class="grps">

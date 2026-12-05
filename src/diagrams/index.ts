@@ -94,11 +94,11 @@ export const diagrams: Record<string, Spec> = {
   },
   sar: {
     w: 420, h: 400,
-    alt: 'Flow diagram: SystemVerilog model, UVM environment simulated on Aldec Riviera-PRO, synthesis, KLayout floorplan, then routing and DRC/LVS in Cadence Virtuoso, on Sky130.',
+    alt: 'Flow diagram: SystemVerilog model, UVM testbench for the control FSM run on Synopsys VCS and Aldec Riviera-PRO, synthesis, KLayout floorplan, then routing and DRC/LVS in Cadence Virtuoso, on Sky130.',
     caption: 'FIG. 1  RTL-to-GDS flow with UVM verification on Sky130.',
     nodes: [
       n('rtl', 110, 10, 200, 44, ['SystemVerilog model', 'validated first'], 'mcu'),
-      n('uvm', 110, 80, 200, 44, ['UVM environment', 'Aldec Riviera-PRO']),
+      n('uvm', 110, 80, 200, 44, ['UVM testbench (control FSM)', 'VCS + Riviera-PRO']),
       n('syn', 110, 150, 200, 36, ['Synthesis']),
       n('fp', 110, 216, 200, 36, ['Floorplan (KLayout)']),
       n('rt', 110, 282, 200, 44, ['Routing, DRC / LVS', 'Cadence Virtuoso']),
