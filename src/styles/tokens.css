@@ -1,41 +1,56 @@
 /* Design tokens. Every colour on the site comes from here.
-   scripts/contrast.mjs parses this file and checks WCAG AA for each pair. */
+   scripts/contrast.mjs parses this file and checks WCAG AA for each pair.
+   Light "blueprint paper" is the default; dark follows the system or the toggle. */
 :root {
-  /* dark terminal (default) */
-  --bg: #0a0e0b;
-  --bg-2: #121a14;
-  --line: #34453a; /* decorative borders */
-  --ctl: #62806b; /* borders of interactive controls (3:1) */
-  --fg: #dce7df;
-  --fg-dim: #a6b8ab;
-  --accent: #4ee07f; /* phosphor green: prompts, links */
-  --amber: #f2b84b; /* highlights */
-  --on-accent: #06100a; /* text on accent-filled buttons */
-  --focus: #f2b84b;
+  --bg: #f3f7f2;
+  --bg-2: #ffffff; /* cards / surfaces */
+  --bg-3: #e8f0ea; /* wells, chips */
+  --line: #cfdcd3; /* decorative borders */
+  --ctl: #6f8a7b; /* borders of interactive controls (3:1) */
+  --fg: #12261f;
+  --fg-dim: #4a5d54;
+  --accent: #1f6a4c; /* links, labels */
+  --amber: #8a5a12; /* highlight text */
+  --amber-fill: #d9a441; /* decorative highlight (not text) */
+  --btn: #173f32; /* filled buttons */
+  --on-accent: #f3f7f2; /* text on filled buttons */
+  --focus: #8a5a12;
+  --grid: rgb(40 102 76 / 0.07);
+  --glow: rgb(63 208 138 / 0.16);
+  --shadow: 0 1px 2px rgb(15 47 37 / 0.06), 0 12px 32px -12px rgb(15 47 37 / 0.18);
+  --shadow-lg: 0 2px 4px rgb(15 47 37 / 0.06), 0 30px 60px -20px rgb(15 47 37 / 0.28);
 
-  --font: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --step--1: 0.875rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.6rem;
-  --step-3: clamp(1.55rem, 5.6vw, 2.25rem);
-  --gutter: 16px;
-  --measure: 66ch;
-  --wide: 64rem;
-  --radius: 12px;
-  --radius-sm: 8px;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.1rem, 7.4vw, 3.9rem);
+  --gutter: 18px;
+  --measure: 64ch;
+  --wide: 70rem;
+  --radius: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
 }
 
-:root[data-theme='light'] {
-  /* paper terminal */
-  --bg: #f6f3e9;
-  --bg-2: #ebe7d8;
-  --line: #8f8a77;
-  --ctl: #8f8a77;
-  --fg: #1a211c;
-  --fg-dim: #46524b;
-  --accent: #0a6a2d;
-  --amber: #854d00;
-  --on-accent: #f6f3e9;
-  --focus: #854d00;
+:root[data-theme='dark'] {
+  --bg: #08140f;
+  --bg-2: #0f1f18;
+  --bg-3: #15291f;
+  --line: #234235;
+  --ctl: #5b8a72;
+  --fg: #e8f0ea;
+  --fg-dim: #a9bdb1;
+  --accent: #3fd08a;
+  --amber: #f3cf7f;
+  --amber-fill: #d9a441;
+  --btn: #3fd08a;
+  --on-accent: #06130d;
+  --focus: #f3cf7f;
+  --grid: rgb(63 208 138 / 0.06);
+  --glow: rgb(63 208 138 / 0.14);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 30px 60px -20px rgb(0 0 0 / 0.7);
 }

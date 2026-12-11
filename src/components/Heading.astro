@@ -1,5 +1,8 @@
 ---
-interface Props { cmd: string; id?: string; as?: 'h1' | 'h2' }
-const { cmd, id, as: Tag = 'h2' } = Astro.props;
+interface Props { label: string; n?: string; id?: string; as?: 'h1' | 'h2'; tag?: string }
+const { label, n, id, as: Tag = 'h2', tag } = Astro.props;
 ---
-<Tag class="prompt-h" id={id}><span class="ps1" aria-hidden="true">apratim@pune:~$</span> <span class="cmd">{cmd}</span></Tag>
+<div class="sec-head">
+  {(n || tag) && <span class="pill-label"><b>{n ?? '00'}</b> {tag ?? label}</span>}
+  <Tag id={id}>{label}</Tag>
+</div>

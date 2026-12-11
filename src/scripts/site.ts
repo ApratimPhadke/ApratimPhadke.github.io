@@ -6,7 +6,7 @@ themeBtn?.addEventListener('click', () => {
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
   root.dataset.theme = next;
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', next === 'light' ? '#f6f3e9' : '#0a0e0b');
+  meta?.setAttribute('content', next === 'light' ? '#f3f7f2' : '#08140f');
   try { localStorage.setItem('theme', next); } catch {}
 });
 
@@ -53,4 +53,17 @@ if (dlg) {
     }),
   );
   dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).tagName === 'BUTTON') dlg.close(); });
+}
+
+// Stage tracker: highlight the section in view.
+const tracks = document.querySelectorAll<HTMLAnchorElement>('.tracker a');
+if (tracks.length && 'IntersectionObserver' in window) {
+  const byId = new Map<string, HTMLAnchorElement>();
+  tracks.forEach((a) => byId.set(a.getAttribute('href')!.slice(1), a));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { tracks.forEach((t) => t.classList.remove('on')); byId.get(e.target.id)?.classList.add('on'); }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 }

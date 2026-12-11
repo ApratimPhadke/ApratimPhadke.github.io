@@ -1,38 +1,64 @@
-/* man-page / datasheet layout for /projects/<slug>/ */
-.man { max-width: 54rem; padding-top: 1.5rem; }
-.man .crumb { color: var(--fg-dim); font-size: var(--step--1); margin-bottom: 1rem; }
-.man h1 { margin-bottom: 0.25rem; }
-.man h2 { color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--step-0); border-bottom: 1px solid var(--line); padding-bottom: 0.25rem; margin: 2rem 0 0.8rem; }
-.man .tagline { color: var(--fg-dim); margin-top: 0; }
-.spec { display: grid; grid-template-columns: 1fr; gap: 0.1rem; border: 1px solid var(--line); background: var(--bg-2); padding: 0.8rem 1rem; margin: 0; }
-@media (min-width: 40rem) { .spec { grid-template-columns: 9rem 1fr; gap: 0.35rem 1rem; } }
-.spec dt { color: var(--amber); font-weight: 700; }
-.spec dd { margin: 0 0 0.45rem; }
+/* project pages: datasheet layout in the new visual language */
+.man { max-width: 60rem; padding-top: 2rem; }
+.man .crumb { color: var(--fg-dim); font: 500 0.82rem var(--mono); margin-bottom: 1.4rem; }
+.man .crumb a { color: var(--fg-dim); }
+.man .crumb a:hover { color: var(--accent); }
+.man h1 { margin: 0.6rem 0 0.6rem; font-size: clamp(2rem, 5.6vw, 3.2rem); }
+.man .tagline { color: var(--fg-dim); font-size: 1.2rem; margin: 0 0 1rem; max-width: 46rem; }
+.man h2 { display: inline-flex; align-items: center; gap: 0.6rem; font: 600 0.78rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-dim); margin: 3rem 0 1.1rem; width: 100%; }
+.man h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.man h2.first { margin-top: 0; }
+.man .namelabel { display: inline-block; font: 600 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-accent); background: var(--btn); border-radius: 999px; padding: 0.3rem 0.7rem; }
+.spec { display: grid; grid-template-columns: 1fr; gap: 0.1rem; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.4rem; margin: 0; box-shadow: var(--shadow); }
+@media (min-width: 40rem) { .spec { grid-template-columns: 9rem 1fr; gap: 0.5rem 1.5rem; } }
+.spec dt { font: 600 0.78rem/1.9 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber); }
+.spec dd { margin: 0 0 0.5rem; }
 @media (min-width: 40rem) { .spec dd { margin: 0; } }
-.man .desc h2 { text-transform: none; letter-spacing: 0; color: var(--amber); font-size: var(--step-0); border: 0; margin: 1.5rem 0 0.5rem; padding: 0; }
-.man .desc h2::before { content: '> '; color: var(--accent); }
-.man .desc, .man .ver, .man .see { max-width: var(--measure); }
-.ver ul { list-style: none; padding: 0; }
-.ver li::before { content: '[ok] '; color: var(--accent); font-weight: 700; }
-.fig { margin: 1rem 0 1.25rem; border: 1px solid var(--line); background: var(--bg-2); }
-.fig svg { display: block; width: 100%; max-width: 34rem; margin: 0 auto; }
-.fig figcaption { padding: 0.45rem 0.8rem; border-top: 1px solid var(--line); color: var(--fg-dim); font-size: var(--step--1); }
-.gallery { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); margin: 1rem 0; }
-.gallery a { display: block; border: 1px solid var(--line); }
-.gallery img { display: block; width: 100%; height: auto; }
-dialog.lightbox { max-width: 96vw; max-height: 96vh; padding: 0.5rem; background: var(--bg); border: 1px solid var(--accent); color: var(--fg); }
-dialog.lightbox::backdrop { background: rgb(0 0 0 / 0.85); }
-dialog.lightbox img { max-width: 92vw; max-height: 84vh; display: block; margin: 0 auto 0.5rem; }
+.man .desc > h2, .man .desc h2 { display: block; width: auto; font: 650 1.35rem/1.2 var(--font); text-transform: none; letter-spacing: -0.02em; color: var(--fg); margin: 2rem 0 0.7rem; }
+.man .desc h2::after { display: none; }
+.man .desc h2::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; background: var(--amber-fill); margin-right: 0.6rem; }
+.man .desc > p, .man .desc > h2 { max-width: var(--measure); }
+.man .desc ul:has(> li > strong:first-child) { list-style: none; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .man .desc ul:has(> li > strong:first-child) { grid-template-columns: 1fr 1fr; } }
+.man .desc ul:has(> li > strong:first-child) > li { margin: 0; background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-md); padding: 0.8rem 1rem 0.9rem; box-shadow: var(--shadow); }
+.man .desc ul:has(> li > strong:first-child) > li > strong:first-child { display: block; color: var(--accent); margin-bottom: 0.2rem; }
+.ver ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.ver li { margin: 0; background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-md); padding: 0.7rem 1rem; box-shadow: var(--shadow); }
+.ver li::before { content: 'OK'; font: 600 0.7rem var(--mono); color: var(--on-accent); background: var(--btn); border-radius: 999px; padding: 0.15rem 0.5rem; margin-right: 0.6rem; vertical-align: 0.1em; }
+.see ul { padding-left: 1.2rem; }
+.fig { margin: 1.2rem 0 1.5rem; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.fig svg { display: block; width: 100%; max-width: 36rem; margin: 0 auto; padding: 0.8rem; }
+.fig figcaption { padding: 0.6rem 1rem; border-top: 1px solid var(--line); color: var(--fg-dim); font: 500 0.8rem var(--mono); background: var(--bg-3); }
 
-/* diagram svg (uses theme tokens through currentColor / CSS vars) */
-.dg text { font-family: var(--font); font-size: 12.5px; fill: var(--fg); }
-.dg .node { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
-.dg .k-mcu { stroke: var(--accent); }
-.dg .k-power { stroke: var(--amber); }
-.dg .k-note { stroke-dasharray: 5 4; }
-.dg .k-ext { fill: var(--bg-2); }
-.dg .edge { fill: none; stroke: var(--fg-dim); stroke-width: 1.5; }
+/* process flow strip */
+.flow { list-style: none; counter-reset: step; padding: 0; margin: 1rem 0 1.5rem; display: grid; gap: 0.7rem; grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .flow { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.1rem; } }
+.flow li { margin: 0; position: relative; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 0.8rem 0.9rem 0.9rem; counter-increment: step; box-shadow: var(--shadow); }
+.flow li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--amber); font: 600 0.78rem var(--mono); margin-bottom: 0.2rem; }
+.flow li:not(:last-child)::after { content: '->'; position: absolute; color: var(--accent); font: 700 1rem var(--mono); left: 50%; bottom: -1.15rem; transform: translateX(-50%) rotate(90deg); line-height: 1; }
+@media (min-width: 52rem) { .flow li:not(:last-child)::after { left: auto; right: -1rem; bottom: auto; top: 50%; transform: translateY(-50%); } }
+
+/* gallery (photos first) */
+.gallery { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); margin: 0 0 1rem; align-items: start; }
+.gallery a { display: block; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow); transition: transform .2s; background: var(--bg-3); }
+.gallery a:hover { transform: translateY(-3px); border-color: var(--ctl); }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.gallery.contain img { object-fit: contain; background: var(--bg-3); }
+.gallery.cover img { object-fit: cover; object-position: 50% 30%; }
+@media (min-width: 40rem) { .gallery > a:first-child:not(:last-child) { grid-column: span 2; } }
+dialog.lightbox { max-width: 96vw; max-height: 96vh; padding: 0.8rem; background: var(--bg-2); border: 1px solid var(--ctl); border-radius: var(--radius); color: var(--fg); }
+dialog.lightbox::backdrop { background: rgb(4 12 8 / 0.82); }
+dialog.lightbox img { max-width: 92vw; max-height: 80vh; display: block; margin: 0 auto 0.6rem; border-radius: var(--radius-md); }
+
+/* diagram svg */
+.dg text { font-family: var(--mono); font-size: 12.5px; fill: var(--fg); }
+.dg .node { fill: var(--bg-2); stroke: var(--ctl); stroke-width: 1.5; }
+.dg .k-mcu { stroke: var(--accent); stroke-width: 2; }
+.dg .k-power { stroke: var(--amber-fill); stroke-width: 2; }
+.dg .k-note { stroke-dasharray: 5 4; fill: var(--bg-3); }
+.dg .k-ext { fill: var(--bg-3); }
+.dg .edge { fill: none; stroke: var(--ctl); stroke-width: 1.5; }
 .dg .edge.dashed { stroke-dasharray: 5 4; }
-.dg .arrow { fill: var(--fg-dim); }
+.dg .arrow { fill: var(--ctl); }
 .dg .elabel { fill: var(--amber); font-size: 11.5px; }
 .dg .sub { fill: var(--fg-dim); }

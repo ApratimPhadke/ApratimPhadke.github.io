@@ -6,8 +6,9 @@ import Heading from '../components/Heading.astro';
 import ProjectShot from '../components/ProjectShot.astro';
 import Stats from '../components/Stats.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
+import BlockDiagram from '../components/BlockDiagram.astro';
 import { site, skills, trackLabels } from '../data/site';
-import { headshot } from '../lib/images';
+import { headshot, imagesFor } from '../lib/images';
 
 const all = await getCollection('projects');
 const flagships = all.filter((p) => p.data.flagship).sort((a, b) => a.data.order - b.data.order);
@@ -16,7 +17,9 @@ const exp = (await getCollection('experience')).sort((a, b) => a.data.order - b.
 const expRendered = await Promise.all(exp.map(async (e) => ({ e, Content: (await render(e)).Content })));
 const photo = headshot();
 const slugTitle = Object.fromEntries(all.map((p) => [p.id, p.data.title]));
-const flag = (t: string) => `--${t}`;
+const flag = (t: string) => trackLabels[t] ?? t;
+const robotPhoto = imagesFor('humanoid-arm-electronics')[0];
+const [h1a, h1b] = site.headline.split('RTL design & verification');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,36 +33,52 @@ const jsonLd = {
 ---
 <Base title={`${site.name} | Embedded systems, robotics & silicon`} description={`${site.headline} ${site.subline}`} jsonLd={jsonLd}>
   <div class="wrap">
-    <section class="hero" aria-labelledby="hero-h" style="padding-top:1.75rem">
+    <section class="hero" id="top" aria-labelledby="hero-h" style="padding-top:2.5rem">
       <div>
-        <p class="ps1" style="margin:0">apratim@pune:~$ whoami<span class="cursor" aria-hidden="true"></span></p>
-        <h1 id="hero-h">{site.headline}</h1>
+        <span class="pill-label"><b>Open to</b> internships · Pune, Bengaluru, Mumbai, Hyderabad</span>
+        <h1 id="hero-h">{h1a}<span class="hl">RTL design &amp; verification</span>{h1b}</h1>
         <p class="sub">{site.subline}</p>
-        <dl class="neofetch">
-          <dt>name</dt><dd>{site.name}</dd>
-          <dt>role</dt><dd>{site.role}</dd>
-          <dt>where</dt><dd>{site.location}</dd>
-          <dt>stack</dt><dd>{site.stack}</dd>
-          <dt>links</dt><dd><a href={site.github}>github</a> · <a href={site.linkedin}>linkedin</a></dd>
-        </dl>
+        <div class="facts">
+          <div class="photo frame">
+            {photo
+              ? <Image src={photo} alt="Portrait of Apratim Phadke" width={360} loading="eager" />
+              : <div class="placeholder-photo" role="img" aria-label="Monogram AP, placeholder for portrait">AP</div>}
+          </div>
+          <dl class="neofetch">
+            <dt>name</dt><dd>{site.name}</dd>
+            <dt>role</dt><dd>{site.role}</dd>
+            <dt>where</dt><dd>{site.location}</dd>
+            <dt>stack</dt><dd>{site.stack}</dd>
+            <dt>links</dt><dd><a href={site.github}>github</a> · <a href={site.linkedin}>linkedin</a></dd>
+          </dl>
+        </div>
         <div class="actions">
-          <a class="btn primary" href={site.resumeVlsi}>Resume (VLSI/DV)</a>
-          <a class="btn primary" href={site.resumeEmbedded}>Resume (Embedded)</a>
+          <a class="btn primary" href={site.resumeVlsi}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Resume (VLSI/DV)</a>
+          <a class="btn primary" href={site.resumeEmbedded}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Resume (Embedded)</a>
           <a class="btn" href={site.github}>GitHub</a>
           <a class="btn" href={site.linkedin}>LinkedIn</a>
           <a class="btn" href="#contact" data-mail="link" data-u={site.emailUser} data-d={site.emailDomain}>Email</a>
         </div>
+        <p class="scroll-hint"><i aria-hidden="true"></i>Scroll to take the stack apart</p>
       </div>
-      <div class="frame">
-        {photo
-          ? <Image src={photo} alt="Portrait of Apratim Phadke" width={480} loading="eager" />
-          : <div class="placeholder-photo" role="img" aria-label="Monogram AP, placeholder for portrait">AP</div>}
-        <div class="cap">{site.name}, {site.location}</div>
+      <div class="stack-wrap">
+        <div class="stack" aria-hidden="true">
+          <div class="plane">
+            <div class="layer" style="--i:0"><BlockDiagram name="ronan" decorative id="stack-0" /></div>
+            <div class="layer" style="--i:1"><BlockDiagram name="kronos" decorative id="stack-1" /></div>
+            <div class="layer" style="--i:2">{robotPhoto ? <Image src={robotPhoto.src} alt="" widths={[300, 600]} sizes="26rem" loading="eager" /> : <BlockDiagram name="humanoid" decorative id="stack-2" />}</div>
+          </div>
+        </div>
+        <ul class="layer-tags" aria-label="Layers I work on">
+          <li><a href="/projects/humanoid-arm-electronics/"><b>L3</b> Robots</a></li>
+          <li><a href="/projects/kronos-rtos/"><b>L2</b> Firmware</a></li>
+          <li><a href="/projects/ronan/"><b>L1</b> Silicon / RTL</a></li>
+        </ul>
       </div>
     </section>
 
     <div class="currently" aria-label="Currently">
-      {site.currently.map(([k, v]) => <p><b>{k}:</b> {v}</p>)}
+      {site.currently.map(([k, v]) => <p><b>{k}</b> {v}</p>)}
     </div>
 
     <ul class="kpis" aria-label="Highlights">
@@ -71,15 +90,15 @@ const jsonLd = {
     </ul>
 
     <section id="projects" aria-labelledby="projects-h">
-      <Heading cmd="ls projects/" id="projects-h" />
+      <Heading n="02" label="Projects" tag={`${flagships.length} flagship · ${others.length} more`} id="projects-h" />
       <ul class="chips" aria-label="Filter projects by area">
-        <li class="chips-js"><button class="chip" type="button" data-filter="all" aria-pressed="true">--all</button></li>
+        <li class="chips-js"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button></li>
         {Object.entries(trackLabels).map(([k, label]) => (
-          <li class="chips-js"><button class="chip" type="button" data-filter={k} aria-pressed="false" title={label}>{flag(k)}</button></li>
+          <li class="chips-js"><button class="chip" type="button" data-filter={k} aria-pressed="false">{label}</button></li>
         ))}
       </ul>
       <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
-      <h3 class="dim" style="font-weight:400;color:var(--fg-dim)">flagship/</h3>
+      <p class="sub-label">Flagship</p>
       <div class="cards">
         {flagships.map((p) => (
           <article class="card" data-tracks={p.data.tracks.join(' ')}>
@@ -94,14 +113,14 @@ const jsonLd = {
           </article>
         ))}
       </div>
-      <h3 style="font-weight:400;color:var(--fg-dim)">more/</h3>
+      <p class="sub-label">More projects</p>
       <ul class="ls">
         {others.map((p) => (
           <li data-tracks={p.data.tracks.join(' ')}>
             <a class="row" href={`/projects/${p.id}/`}>
               <span class="name">{p.data.command ?? p.id}</span>
               <span class="desc">{p.data.tagline}</span>
-              <span class="st">{p.data.spec.status ?? p.data.tracks.map(flag).join(' ')}</span>
+              <span class="st">{p.data.spec.status ?? p.data.tracks.map(flag).join(' · ')}</span>
             </a>
           </li>
         ))}
@@ -109,11 +128,12 @@ const jsonLd = {
     </section>
 
     <section id="experience" aria-labelledby="exp-h">
-      <Heading cmd="cat experience.log" id="exp-h" />
+      <Heading n="03" label="Experience" tag="Vector Robotics · ifm" id="exp-h" />
       <ol class="log">
         {expRendered.map(({ e, Content }) => (
           <li>
-            <div><span class="stamp">[{e.data.stamp ?? '----'}]</span> <span class="org">{e.data.short}</span>: {e.data.role}</div>
+            <div><span class="stamp">[{e.data.stamp ?? '----'}]</span><span class="org">{e.data.short}</span></div>
+            <div class="head">{e.data.role}</div>
             <p class="meta">{e.data.org} · {e.data.location}{e.data.dates ? ` · ${e.data.dates}` : ''}</p>
             {e.data.photos.length > 0 && <PhotoStrip slugs={e.data.photos} />}
             {e.data.kpis.length > 0 && <Stats items={e.data.kpis} label="Key figures" />}
@@ -121,12 +141,14 @@ const jsonLd = {
           </li>
         ))}
       </ol>
-      <p class="dim">{site.leadership}. {site.education}, expected {site.grad}. CGPA {site.cgpa}/10.</p>
-      <p class="dim">Coursework: {site.coursework}.</p>
+      <div class="edu">
+        <p>{site.leadership}. {site.education}, expected {site.grad}. CGPA {site.cgpa}/10.</p>
+        <p>Coursework: {site.coursework}.</p>
+      </div>
     </section>
 
     <section id="skills" aria-labelledby="skills-h">
-      <Heading cmd="cat skills.txt" id="skills-h" />
+      <Heading n="04" label="Skills" tag="Languages, EDA, protocols" id="skills-h" />
       <dl class="skills">
         {skills.map((s) => (
           <>
@@ -140,7 +162,7 @@ const jsonLd = {
     </section>
 
     <section id="contact" aria-labelledby="contact-h">
-      <Heading cmd="cat contact.txt" id="contact-h" />
+      <Heading n="05" label="Contact" tag="Email, GitHub, LinkedIn" id="contact-h" />
       <ul class="kv">
         <li><span class="k">email</span><a href="#contact" data-mail="text" data-u={site.emailUser} data-d={site.emailDomain}><noscript>{site.emailUser} [at] {site.emailDomain.replace('.', ' [dot] ')}</noscript></a></li>
         <li><span class="k">email (college)</span><a href="#contact" data-mail="text" data-u={site.email2User} data-d={site.email2Domain}><noscript>{site.email2User} [at] {site.email2Domain.replaceAll('.', ' [dot] ')}</noscript></a></li>
@@ -150,4 +172,11 @@ const jsonLd = {
       </ul>
     </section>
   </div>
+  <nav class="tracker" aria-label="Page sections">
+    <a href="#top" class="on">01 Intro</a>
+    <a href="#projects">02 Projects</a>
+    <a href="#experience">03 Experience</a>
+    <a href="#skills">04 Skills</a>
+    <a href="#contact">05 Contact</a>
+  </nav>
 </Base>

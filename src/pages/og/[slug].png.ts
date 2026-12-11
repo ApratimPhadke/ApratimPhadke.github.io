@@ -8,7 +8,7 @@ import path from 'node:path';
 import { site } from '../../data/site';
 
 const font = (w: number) => fs.readFileSync(path.resolve(`node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff`));
-const C = { bg: '#0a0e0b', fg: '#dce7df', dim: '#a6b8ab', accent: '#4ee07f', amber: '#f2b84b', line: '#34453a' };
+const C = { bg: '#f3f7f2', fg: '#12261f', dim: '#4a5d54', accent: '#1f6a4c', amber: '#8a5a12', line: '#cfdcd3', btn: '#173f32', card: '#ffffff' };
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const flagships = (await getCollection('projects')).filter((p) => p.data.og);
@@ -32,10 +32,10 @@ const el = (type: string, style: Record<string, any>, children?: any) => ({ type
 export const GET: APIRoute = async ({ props }) => {
   const { kind, title, sub } = props as { kind: string; title: string; sub: string };
   const photo = kind === 'home' ? await headshotUri() : undefined;
-  const mono = el('div', { display: 'flex', flexShrink: 0, width: 220, height: 220, border: `2px solid ${C.line}`, alignItems: 'center', justifyContent: 'center', fontSize: 96, fontWeight: 700, color: C.accent, background: '#121a14' }, 'AP');
+  const mono = el('div', { display: 'flex', flexShrink: 0, width: 220, height: 220, border: `2px solid ${C.line}`, alignItems: 'center', justifyContent: 'center', fontSize: 96, fontWeight: 700, color: C.accent, background: C.card }, 'AP');
   const side = photo ? { type: 'img', props: { src: photo, width: 220, height: 220, style: { flexShrink: 0, border: `2px solid ${C.line}` } } } : mono;
   const tree = el('div', { display: 'flex', flexDirection: 'column', width: 1200, height: 630, boxSizing: 'border-box', background: C.bg, color: C.fg, padding: 64, fontFamily: 'JetBrains Mono', justifyContent: 'space-between' }, [
-    el('div', { display: 'flex', fontSize: 30, color: C.accent, fontWeight: 700 }, 'apratim@pune:~$ ' + (kind === 'home' ? 'whoami' : 'cat project.man')),
+    el('div', { display: 'flex', fontSize: 24, color: C.bg, background: C.btn, borderRadius: 999, padding: '10px 22px', fontWeight: 700, alignSelf: 'flex-start', letterSpacing: 3 }, kind === 'home' ? 'PORTFOLIO' : 'PROJECT'),
     el('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 48 }, [
       el('div', { display: 'flex', flexDirection: 'column', width: kind === 'home' ? 780 : 1072, gap: 20 }, [
         el('div', { display: 'flex', fontSize: kind === 'home' ? 40 : 48, fontWeight: 700, lineHeight: 1.2 }, title),
