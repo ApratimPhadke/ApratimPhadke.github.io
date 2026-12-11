@@ -2,24 +2,26 @@
    scripts/contrast.mjs parses this file and checks WCAG AA for each pair.
    Light "blueprint paper" is the default; dark follows the system or the toggle. */
 :root {
-  --bg: #f3f7f2;
-  --bg-2: #ffffff; /* cards / surfaces */
-  --bg-3: #e8f0ea; /* wells, chips */
-  --line: #cfdcd3; /* decorative borders */
-  --ctl: #6f8a7b; /* borders of interactive controls (3:1) */
-  --fg: #12261f;
-  --fg-dim: #4a5d54;
-  --accent: #1f6a4c; /* links, labels */
-  --amber: #8a5a12; /* highlight text */
-  --amber-fill: #d9a441; /* decorative highlight (not text) */
-  --btn: #173f32; /* filled buttons */
-  --on-accent: #f3f7f2; /* text on filled buttons */
-  --focus: #8a5a12;
-  --grid: rgb(40 102 76 / 0.07);
+  --bg: #f6f0e4;
+  --bg-2: #fffcf5; /* cards / surfaces */
+  --bg-3: #ebe3d2; /* wells, chips */
+  --line: #ddd2bb; /* decorative borders */
+  --ctl: #85785a; /* borders of interactive controls (3:1) */
+  --fg: #1c2b24;
+  --fg-dim: #54574a;
+  --accent: #1d5f45; /* links, labels */
+  --amber: #8a5412; /* highlight text */
+  --amber-fill: #e3a53b; /* decorative highlight (not text) */
+  --btn: #1d3f33; /* filled buttons */
+  --on-accent: #fbf6ea; /* text on filled buttons */
+  --focus: #8a5412;
+  --grid: rgb(120 100 60 / 0.06);
   --glow: rgb(63 208 138 / 0.16);
   --shadow: 0 1px 2px rgb(15 47 37 / 0.06), 0 12px 32px -12px rgb(15 47 37 / 0.18);
   --shadow-lg: 0 2px 4px rgb(15 47 37 / 0.06), 0 30px 60px -20px rgb(15 47 37 / 0.28);
 
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --hand: 'Caveat Variable', 'Caveat', 'Segoe Print', cursive;
   --font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --step--1: 0.875rem;
@@ -36,19 +38,19 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #08140f;
-  --bg-2: #0f1f18;
-  --bg-3: #15291f;
-  --line: #234235;
-  --ctl: #5b8a72;
-  --fg: #e8f0ea;
-  --fg-dim: #a9bdb1;
-  --accent: #3fd08a;
-  --amber: #f3cf7f;
+  --bg: #12170f;
+  --bg-2: #1a211a;
+  --bg-3: #232b22;
+  --line: #333c2f;
+  --ctl: #7d9a70;
+  --fg: #efe9da;
+  --fg-dim: #bab8a5;
+  --accent: #86d8a6;
+  --amber: #f1c978;
   --amber-fill: #d9a441;
-  --btn: #3fd08a;
-  --on-accent: #06130d;
-  --focus: #f3cf7f;
+  --btn: #86d8a6;
+  --on-accent: #0d150f;
+  --focus: #f1c978;
   --grid: rgb(63 208 138 / 0.06);
   --glow: rgb(63 208 138 / 0.14);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);

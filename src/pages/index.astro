@@ -7,7 +7,7 @@ import ProjectShot from '../components/ProjectShot.astro';
 import Stats from '../components/Stats.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import BlockDiagram from '../components/BlockDiagram.astro';
-import { site, skills, trackLabels } from '../data/site';
+import { site, skills, trackLabels, about } from '../data/site';
 import { headshot, imagesFor } from '../lib/images';
 
 const all = await getCollection('projects');
@@ -19,6 +19,7 @@ const photo = headshot();
 const slugTitle = Object.fromEntries(all.map((p) => [p.id, p.data.title]));
 const flag = (t: string) => trackLabels[t] ?? t;
 const robotPhoto = imagesFor('humanoid-arm-electronics')[0];
+const mePhoto = imagesFor('teleop-harness')[0];
 const [h1a, h1b] = site.headline.split('RTL design & verification');
 
 const jsonLd = {
@@ -35,9 +36,12 @@ const jsonLd = {
   <div class="wrap">
     <section class="hero" id="top" aria-labelledby="hero-h" style="padding-top:3rem">
       <div class="hero-copy">
+        <p class="hello">Hi, I'm Apratim.</p>
         <p class="status"><i aria-hidden="true"></i>Open to internships · Pune, Bengaluru, Mumbai, Hyderabad</p>
-        <h1 id="hero-h">{h1a}<span class="hl">RTL design &amp; verification</span>{h1b}</h1>
+        <h1 id="hero-h">{h1a}<em class="hl">RTL design &amp; verification</em>{h1b}</h1>
         <p class="sub">{site.subline}</p>
+        <div class="tb-wrap">
+        <span class="note note-me" aria-hidden="true">that's me<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 C 22 2, 40 12, 44 32 M44 32 l-7 -7 M44 32 l 8 -6"/></svg></span>
         <div class="tb">
           <div class="frame">
             {photo
@@ -52,6 +56,7 @@ const jsonLd = {
             <div class="wide"><dt>Links</dt><dd><a href={site.github}>github</a> · <a href={site.linkedin}>linkedin</a></dd></div>
             {site.currently.map(([k, v]) => <div class="wide"><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
+        </div>
         </div>
         <div class="actions">
           <a class="btn primary" href={site.resumeVlsi}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Resume (VLSI/DV)</a>
@@ -74,7 +79,7 @@ const jsonLd = {
           <li><a href="/projects/kronos-rtos/" data-i="1"><b>L2 Firmware</b><span>KRONOS RTOS</span></a></li>
           <li><a href="/projects/ronan/" data-i="0"><b>L1 Silicon / RTL</b><span>RONAN RISC-V</span></a></li>
         </ul>
-        <p class="stack-hint" aria-hidden="true">Drag to rotate · hover a layer</p>
+        <p class="stack-hint" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 34 C 40 38, 14 30, 8 8 M8 8 l-2 9 M8 8 l 8 4"/></svg>go on, drag it</p>
       </div>
     </section>
 
@@ -86,6 +91,19 @@ const jsonLd = {
       <li><a href="/projects/mos6502/"><span class="v">87/87 · 18/18</span><span class="l">mos6502 tests passed · mutants caught</span></a></li>
     </ul>
 
+    <section class="hello-block" id="about-me" aria-labelledby="about-h">
+      <div class="hello-head">
+        <h2 id="about-h">A little about <em>me</em></h2>
+        {mePhoto && (<figure class="polaroid"><Image src={mePhoto.src} alt={mePhoto.alt} widths={[300, 500]} sizes="16rem" /><figcaption>me, wearing the teleop harness I built</figcaption></figure>)}
+      </div>
+      <div class="hello-text">
+        <p class="lead">{about[0]}</p>
+        <p>{about[1]}</p>
+        <p>{about[2]}</p>
+        <p class="dim">{about[3]}</p>
+      </div>
+    </section>
+
     <section id="projects" aria-labelledby="projects-h">
       <Heading n="02" label="Projects" tag={`${flagships.length} flagship · ${others.length} more`} id="projects-h" />
       <ul class="chips" aria-label="Filter projects by area">
@@ -94,6 +112,7 @@ const jsonLd = {
           <li class="chips-js"><button class="chip" type="button" data-filter={k} aria-pressed="false">{label}</button></li>
         ))}
       </ul>
+      <p class="note note-chips" aria-hidden="true">pick what you care about</p>
       <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
       <p class="sub-label">Flagship</p>
       <div class="index" style={`--n:${flagships.length}`}>
@@ -160,6 +179,7 @@ const jsonLd = {
 
     <section id="contact" aria-labelledby="contact-h">
       <Heading n="05" label="Contact" tag="Email, GitHub, LinkedIn" id="contact-h" />
+      <p class="note note-mail" aria-hidden="true">email is fastest<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 20 4, 40 14, 44 32 M44 32 l-7 -7 M44 32 l 8 -6"/></svg></p>
       <ul class="kv reveal">
         <li><span class="k">email</span><a href="#contact" data-mail="text" data-u={site.emailUser} data-d={site.emailDomain}><noscript>{site.emailUser} [at] {site.emailDomain.replace('.', ' [dot] ')}</noscript></a></li>
         <li><span class="k">email (college)</span><a href="#contact" data-mail="text" data-u={site.email2User} data-d={site.email2Domain}><noscript>{site.email2User} [at] {site.email2Domain.replaceAll('.', ' [dot] ')}</noscript></a></li>

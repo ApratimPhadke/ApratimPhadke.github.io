@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Heading from '../components/Heading.astro';
+import { about } from '../data/site';
 ---
 <Base title="About | Apratim Phadke" description="Electronics and Telecommunication student at VIIT Pune. Firmware and Linux tooling for robots, and circuits from RTL to layout.">
   <div class="wrap prose" style="padding-top:3rem">
     <Heading n="01" label="About" tag="Apratim Phadke" as="h1" />
-    <p>I'm an Electronics &amp; Telecommunication Engineering student at VIIT Pune (graduating 2027) and General Manager of the IEEE VIIT Student Branch.</p>
-    <p>I write firmware and Linux tooling for real robots, and I design and verify circuits from RTL to layout. At Vector Robotics I built electronics and firmware for humanoids, a motor-debugging CLI the company now uses as its standard, and the ros2_control plumbing for CAN motors.</p>
-    <p>On the silicon side I work in Verilog, SystemVerilog and UVM, with Sky130, ngspice and KLayout. On the embedded side: register-level STM32F4, ESP32, CAN and Modbus RTU.</p>
-    <p class="dim">Off the keyboard: calisthenics.</p>
+    {about.slice(0, 3).map((t) => <p>{t}</p>)}
+    <p class="dim">{about[3]}</p>
     <p><a class="btn primary" href="/resume-vlsi.pdf">Resume (VLSI/DV)</a> <a class="btn primary" href="/resume-embedded.pdf">Resume (Embedded)</a> <a class="btn" href="/#projects">Projects</a></p>
   </div>
 </Base>

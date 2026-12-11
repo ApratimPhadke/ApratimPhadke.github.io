@@ -31,6 +31,13 @@ export const site = {
   jobTitle: 'Electronics and Embedded Engineering Intern',
 };
 
+export const about = [
+  "I'm an Electronics & Telecommunication Engineering student at VIIT Pune (graduating 2027) and General Manager of the IEEE VIIT Student Branch.",
+  'I write firmware and Linux tooling for real robots, and I design and verify circuits from RTL to layout. At Vector Robotics I built electronics and firmware for humanoids, a motor-debugging CLI the company now uses as its standard, and the ros2_control plumbing for CAN motors.',
+  'On the silicon side I work in Verilog, SystemVerilog and UVM, with Sky130, ngspice and KLayout. On the embedded side: register-level STM32F4, ESP32, CAN and Modbus RTU.',
+  'Off the keyboard: calisthenics.',
+];
+
 export const trackLabels: Record<string, string> = {
   firmware: 'Firmware & RTOS',
   robotics: 'Robotics & Motor Control',
