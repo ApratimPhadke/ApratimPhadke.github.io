@@ -33,23 +33,24 @@ const jsonLd = {
 ---
 <Base title={`${site.name} | Embedded systems, robotics & silicon`} description={`${site.headline} ${site.subline}`} jsonLd={jsonLd}>
   <div class="wrap">
-    <section class="hero" id="top" aria-labelledby="hero-h" style="padding-top:2.5rem">
-      <div>
-        <span class="pill-label"><b>Open to</b> internships · Pune, Bengaluru, Mumbai, Hyderabad</span>
+    <section class="hero" id="top" aria-labelledby="hero-h" style="padding-top:3rem">
+      <div class="hero-copy">
+        <p class="status"><i aria-hidden="true"></i>Open to internships · Pune, Bengaluru, Mumbai, Hyderabad</p>
         <h1 id="hero-h">{h1a}<span class="hl">RTL design &amp; verification</span>{h1b}</h1>
         <p class="sub">{site.subline}</p>
-        <div class="facts">
-          <div class="photo frame">
+        <div class="tb">
+          <div class="frame">
             {photo
               ? <Image src={photo} alt="Portrait of Apratim Phadke" width={360} loading="eager" />
               : <div class="placeholder-photo" role="img" aria-label="Monogram AP, placeholder for portrait">AP</div>}
           </div>
-          <dl class="neofetch">
-            <dt>name</dt><dd>{site.name}</dd>
-            <dt>role</dt><dd>{site.role}</dd>
-            <dt>where</dt><dd>{site.location}</dd>
-            <dt>stack</dt><dd>{site.stack}</dd>
-            <dt>links</dt><dd><a href={site.github}>github</a> · <a href={site.linkedin}>linkedin</a></dd>
+          <dl class="tb-grid">
+            <div><dt>Name</dt><dd>{site.name}</dd></div>
+            <div><dt>Where</dt><dd>{site.location}</dd></div>
+            <div class="wide"><dt>Role</dt><dd>{site.role}</dd></div>
+            <div class="wide"><dt>Stack</dt><dd>{site.stack}</dd></div>
+            <div class="wide"><dt>Links</dt><dd><a href={site.github}>github</a> · <a href={site.linkedin}>linkedin</a></dd></div>
+            {site.currently.map(([k, v]) => <div class="wide"><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         </div>
         <div class="actions">
@@ -59,29 +60,25 @@ const jsonLd = {
           <a class="btn" href={site.linkedin}>LinkedIn</a>
           <a class="btn" href="#contact" data-mail="link" data-u={site.emailUser} data-d={site.emailDomain}>Email</a>
         </div>
-        <p class="scroll-hint"><i aria-hidden="true"></i>Scroll to take the stack apart</p>
       </div>
       <div class="stack-wrap">
         <div class="stack" aria-hidden="true">
           <div class="plane">
-            <div class="layer" style="--i:0"><BlockDiagram name="ronan" decorative id="stack-0" /></div>
-            <div class="layer" style="--i:1"><BlockDiagram name="kronos" decorative id="stack-1" /></div>
-            <div class="layer" style="--i:2">{robotPhoto ? <Image src={robotPhoto.src} alt="" widths={[300, 600]} sizes="26rem" loading="eager" /> : <BlockDiagram name="humanoid" decorative id="stack-2" />}</div>
+            <div class="layer" data-i="0" style="--i:0"><BlockDiagram name="ronan" decorative id="stack-0" /></div>
+            <div class="layer" data-i="1" style="--i:1"><BlockDiagram name="kronos" decorative id="stack-1" /></div>
+            <div class="layer" data-i="2" style="--i:2">{robotPhoto ? <Image src={robotPhoto.src} alt="" widths={[300, 600]} sizes="26rem" loading="eager" /> : <BlockDiagram name="humanoid" decorative id="stack-2" />}</div>
           </div>
         </div>
         <ul class="layer-tags" aria-label="Layers I work on">
-          <li><a href="/projects/humanoid-arm-electronics/"><b>L3</b> Robots</a></li>
-          <li><a href="/projects/kronos-rtos/"><b>L2</b> Firmware</a></li>
-          <li><a href="/projects/ronan/"><b>L1</b> Silicon / RTL</a></li>
+          <li><a href="/projects/humanoid-arm-electronics/" data-i="2"><b>L3 Robots</b><span>Humanoid arm system</span></a></li>
+          <li><a href="/projects/kronos-rtos/" data-i="1"><b>L2 Firmware</b><span>KRONOS RTOS</span></a></li>
+          <li><a href="/projects/ronan/" data-i="0"><b>L1 Silicon / RTL</b><span>RONAN RISC-V</span></a></li>
         </ul>
+        <p class="stack-hint" aria-hidden="true">Drag to rotate · hover a layer</p>
       </div>
     </section>
 
-    <div class="currently" aria-label="Currently">
-      {site.currently.map(([k, v]) => <p><b>{k}</b> {v}</p>)}
-    </div>
-
-    <ul class="kpis" aria-label="Highlights">
+    <ul class="kpis reveal" aria-label="Highlights">
       <li><a href="#experience"><span class="v">4</span><span class="l">humanoids assembled and deployed (3 domestic, 1 industrial)</span></a></li>
       <li><a href="#experience"><span class="v">3</span><span class="l">customer field deployments</span></a></li>
       <li><a href="/projects/teleop-harness/"><span class="v">1/4</span><span class="l">teleop harness production cost</span></a></li>
@@ -99,22 +96,22 @@ const jsonLd = {
       </ul>
       <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
       <p class="sub-label">Flagship</p>
-      <div class="cards">
-        {flagships.map((p) => (
-          <article class="card" data-tracks={p.data.tracks.join(' ')}>
-            <div class="titlebar"><span>~/projects/{p.data.command ?? p.id}</span><span>#{p.data.order}</span></div>
-            <div class="shot"><ProjectShot slug={p.id} title={p.data.title} diagram={p.data.diagram} cover={p.data.cover} /></div>
-            <div class="body">
+      <div class="index" style={`--n:${flagships.length}`}>
+        {flagships.map((p, i) => (
+          <div class="proj" data-tracks={p.data.tracks.join(' ')}>
+            <div class={`shot${i === 0 ? ' on' : ''}`} aria-hidden="true"><ProjectShot slug={p.id} title={p.data.title} diagram={p.data.diagram} cover={p.data.cover} /></div>
+            <article class={`txt reveal${i === 0 ? ' on' : ''}`}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
               <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
               {p.data.metric && <p class="metric">{p.data.metric}</p>}
               <p>{p.data.tagline}</p>
               <div class="tags">{p.data.tracks.map((t) => <span>{flag(t)}</span>)}</div>
-            </div>
-          </article>
+            </article>
+          </div>
         ))}
       </div>
       <p class="sub-label">More projects</p>
-      <ul class="ls">
+      <ul class="ls reveal">
         {others.map((p) => (
           <li data-tracks={p.data.tracks.join(' ')}>
             <a class="row" href={`/projects/${p.id}/`}>
@@ -131,7 +128,7 @@ const jsonLd = {
       <Heading n="03" label="Experience" tag="Vector Robotics · ifm" id="exp-h" />
       <ol class="log">
         {expRendered.map(({ e, Content }) => (
-          <li>
+          <li class="reveal">
             <div><span class="stamp">[{e.data.stamp ?? '----'}]</span><span class="org">{e.data.short}</span></div>
             <div class="head">{e.data.role}</div>
             <p class="meta">{e.data.org} · {e.data.location}{e.data.dates ? ` · ${e.data.dates}` : ''}</p>
@@ -141,7 +138,7 @@ const jsonLd = {
           </li>
         ))}
       </ol>
-      <div class="edu">
+      <div class="edu reveal">
         <p>{site.leadership}. {site.education}, expected {site.grad}. CGPA {site.cgpa}/10.</p>
         <p>Coursework: {site.coursework}.</p>
       </div>
@@ -149,7 +146,7 @@ const jsonLd = {
 
     <section id="skills" aria-labelledby="skills-h">
       <Heading n="04" label="Skills" tag="Languages, EDA, protocols" id="skills-h" />
-      <dl class="skills">
+      <dl class="skills reveal">
         {skills.map((s) => (
           <>
             <dt>{s.label}</dt>
@@ -163,7 +160,7 @@ const jsonLd = {
 
     <section id="contact" aria-labelledby="contact-h">
       <Heading n="05" label="Contact" tag="Email, GitHub, LinkedIn" id="contact-h" />
-      <ul class="kv">
+      <ul class="kv reveal">
         <li><span class="k">email</span><a href="#contact" data-mail="text" data-u={site.emailUser} data-d={site.emailDomain}><noscript>{site.emailUser} [at] {site.emailDomain.replace('.', ' [dot] ')}</noscript></a></li>
         <li><span class="k">email (college)</span><a href="#contact" data-mail="text" data-u={site.email2User} data-d={site.email2Domain}><noscript>{site.email2User} [at] {site.email2Domain.replaceAll('.', ' [dot] ')}</noscript></a></li>
         <li><span class="k">github</span><a href={site.github}>github.com/ApratimPhadke</a></li>

@@ -3,6 +3,7 @@ interface Props { label: string; n?: string; id?: string; as?: 'h1' | 'h2'; tag?
 const { label, n, id, as: Tag = 'h2', tag } = Astro.props;
 ---
 <div class="sec-head">
-  {(n || tag) && <span class="pill-label"><b>{n ?? '00'}</b> {tag ?? label}</span>}
+  <span class="num" aria-hidden="true">{n ?? '00'}</span>
   <Tag id={id}>{label}</Tag>
+  {tag && <span class="tag">{tag}</span>}
 </div>

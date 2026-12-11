@@ -30,11 +30,9 @@ body::before {
   content: '';
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    radial-gradient(60rem 40rem at 85% -5%, var(--glow), transparent 60%),
-    radial-gradient(50rem 36rem at -10% 35%, var(--glow), transparent 60%),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px),
     linear-gradient(var(--grid) 1px, transparent 1px);
-  background-size: auto, auto, 56px 56px, 56px 56px;
+  background-size: 56px 56px, 56px 56px;
 }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 0.6em; font-weight: 650; letter-spacing: -0.02em; }
 h1 { font-size: var(--step-3); letter-spacing: -0.035em; font-weight: 700; }
