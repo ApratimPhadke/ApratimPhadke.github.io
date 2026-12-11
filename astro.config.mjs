@@ -7,5 +7,5 @@ export default defineConfig({
   site: 'https://apratimphadke.github.io',
   trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' },
 });

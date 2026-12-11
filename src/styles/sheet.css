@@ -111,13 +111,13 @@ section { padding-top: 5.5rem; }
 .hero h1 { font-size: clamp(2.7rem, 5.2vw, 4.6rem); line-height: 1; letter-spacing: -0.025em; font-weight: 400; max-width: 17ch; margin: 0.4rem 0 1.1rem; }
 .hero h1 .hl { font-style: italic; background: var(--squiggle) repeat-x 0 100% / 22px 8px; padding-bottom: 0.18em; color: var(--accent); }
 .sec-head h2, .sec-head h1 { font-weight: 400; font-size: clamp(2.4rem, 5.6vw, 3.9rem); letter-spacing: -0.02em; }
-.sec-head .num { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--amber-fill); font-size: clamp(2.6rem, 6vw, 4.2rem); }
+.sec-head .num { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--amber); font-size: clamp(2.6rem, 6vw, 4.2rem); }
 .sec-head { border-top-width: 1px; border-top-color: var(--ctl); }
 .kpis .v, .stats .v { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
 .kpis .v { font-size: clamp(2.2rem, 3.4vw, 3rem); color: var(--accent); }
 .stats .v { font-size: 1.9rem; }
 .index h3, .card h3 { font-weight: 400; font-size: clamp(1.7rem, 2.6vw, 2.2rem); letter-spacing: -0.015em; line-height: 1.05; }
-.index .num { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 3rem; color: var(--amber-fill); }
+.index .num { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 3rem; color: var(--amber); }
 .log .head { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; letter-spacing: -0.01em; line-height: 1.1; }
 .log .grp h3 { font-family: var(--font); font-weight: 650; font-size: 1.02rem; letter-spacing: 0; }
 .man h1 { font-weight: 400; font-size: clamp(2.5rem, 6vw, 4.2rem); line-height: 1; }
