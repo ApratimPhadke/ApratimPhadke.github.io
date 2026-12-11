@@ -132,3 +132,14 @@ if (index) {
     shot.style.setProperty('--rx', 3 - py * 4 + 'deg');
   });
 }
+
+// Smooth reveal: blocks fade up as they enter the viewport (content is fully visible without JS).
+const rv = document.querySelectorAll<HTMLElement>('.rv');
+if (rv.length) {
+  const show = (el: Element) => el.classList.add('in');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    rv.forEach((el) => io.observe(el));
+    window.setTimeout(() => rv.forEach(show), 4000);
+  } else rv.forEach(show);
+}

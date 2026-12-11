@@ -2,10 +2,10 @@
 import { Image } from 'astro:assets';
 import BlockDiagram from './BlockDiagram.astro';
 import { imagesFor } from '../lib/images';
-interface Props { slug: string; title: string; diagram?: string; cover?: 'auto' | 'diagram' }
-const { slug, title, diagram, cover = 'auto' } = Astro.props;
+interface Props { slug: string; title: string; diagram?: string; cover?: 'auto' | 'diagram'; eager?: boolean }
+const { slug, title, diagram, cover = 'auto', eager = false } = Astro.props;
 const img = cover === 'diagram' && diagram ? undefined : imagesFor(slug)[0];
 ---
 {img
-  ? <Image src={img.src} alt={`${title}: ${img.alt}`} widths={[400, 800]} sizes="(min-width: 52rem) 31rem, 100vw" />
+  ? <Image src={img.src} alt={`${title}: ${img.alt}`} widths={[400, 800]} sizes="(min-width: 52rem) 31rem, 100vw" loading={eager ? 'eager' : 'lazy'} />
   : diagram ? <BlockDiagram name={diagram} decorative id={`card-${slug}`} /> : null}

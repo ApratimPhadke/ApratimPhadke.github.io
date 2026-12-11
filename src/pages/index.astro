@@ -36,12 +36,10 @@ const jsonLd = {
   <div class="wrap">
     <section class="hero" id="top" aria-labelledby="hero-h" style="padding-top:3rem">
       <div class="hero-copy">
-        <p class="hello">Hi, I'm Apratim.</p>
         <p class="status"><i aria-hidden="true"></i>Open to internships · Pune, Bengaluru, Mumbai, Hyderabad</p>
         <h1 id="hero-h">{h1a}<em class="hl">RTL design &amp; verification</em>{h1b}</h1>
         <p class="sub">{site.subline}</p>
         <div class="tb-wrap">
-        <span class="note note-me" aria-hidden="true">that's me<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 C 22 2, 40 12, 44 32 M44 32 l-7 -7 M44 32 l 8 -6"/></svg></span>
         <div class="tb">
           <div class="frame">
             {photo
@@ -79,11 +77,11 @@ const jsonLd = {
           <li><a href="/projects/kronos-rtos/" data-i="1"><b>L2 Firmware</b><span>KRONOS RTOS</span></a></li>
           <li><a href="/projects/ronan/" data-i="0"><b>L1 Silicon / RTL</b><span>RONAN RISC-V</span></a></li>
         </ul>
-        <p class="stack-hint" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 34 C 40 38, 14 30, 8 8 M8 8 l-2 9 M8 8 l 8 4"/></svg>go on, drag it</p>
+        <p class="stack-hint" aria-hidden="true">Drag to rotate · hover a layer</p>
       </div>
     </section>
 
-    <ul class="kpis reveal" aria-label="Highlights">
+    <ul class="kpis rv" aria-label="Highlights">
       <li><a href="#experience"><span class="v">4</span><span class="l">humanoids assembled and deployed (3 domestic, 1 industrial)</span></a></li>
       <li><a href="#experience"><span class="v">3</span><span class="l">customer field deployments</span></a></li>
       <li><a href="/projects/teleop-harness/"><span class="v">1/4</span><span class="l">teleop harness production cost</span></a></li>
@@ -91,10 +89,10 @@ const jsonLd = {
       <li><a href="/projects/mos6502/"><span class="v">87/87 · 18/18</span><span class="l">mos6502 tests passed · mutants caught</span></a></li>
     </ul>
 
-    <section class="hello-block" id="about-me" aria-labelledby="about-h">
+    <section class="hello-block rv" id="about-me" aria-labelledby="about-h">
       <div class="hello-head">
         <h2 id="about-h">A little about <em>me</em></h2>
-        {mePhoto && (<figure class="polaroid"><Image src={mePhoto.src} alt={mePhoto.alt} widths={[300, 500]} sizes="16rem" /><figcaption>me, wearing the teleop harness I built</figcaption></figure>)}
+        {mePhoto && (<figure class="me-photo"><div class="frame"><Image src={mePhoto.src} alt={mePhoto.alt} widths={[300, 500]} sizes="16rem" /></div><figcaption>Wearing the teleop harness I built</figcaption></figure>)}
       </div>
       <div class="hello-text">
         <p class="lead">{about[0]}</p>
@@ -112,14 +110,13 @@ const jsonLd = {
           <li class="chips-js"><button class="chip" type="button" data-filter={k} aria-pressed="false">{label}</button></li>
         ))}
       </ul>
-      <p class="note note-chips" aria-hidden="true">pick what you care about</p>
       <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
       <p class="sub-label">Flagship</p>
       <div class="index" style={`--n:${flagships.length}`}>
         {flagships.map((p, i) => (
           <div class="proj" data-tracks={p.data.tracks.join(' ')}>
-            <div class={`shot${i === 0 ? ' on' : ''}`} aria-hidden="true"><ProjectShot slug={p.id} title={p.data.title} diagram={p.data.diagram} cover={p.data.cover} /></div>
-            <article class={`txt reveal${i === 0 ? ' on' : ''}`}>
+            <div class={`shot${i === 0 ? ' on' : ''}`} aria-hidden="true"><ProjectShot slug={p.id} title={p.data.title} diagram={p.data.diagram} cover={p.data.cover} eager={i === 0} /></div>
+            <article class={`txt rv${i === 0 ? ' on' : ''}`}>
               <span class="num">{String(i + 1).padStart(2, '0')}</span>
               <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
               {p.data.metric && <p class="metric">{p.data.metric}</p>}
@@ -130,7 +127,7 @@ const jsonLd = {
         ))}
       </div>
       <p class="sub-label">More projects</p>
-      <ul class="ls reveal">
+      <ul class="ls rv">
         {others.map((p) => (
           <li data-tracks={p.data.tracks.join(' ')}>
             <a class="row" href={`/projects/${p.id}/`}>
@@ -147,7 +144,7 @@ const jsonLd = {
       <Heading n="03" label="Experience" tag="Vector Robotics · ifm" id="exp-h" />
       <ol class="log">
         {expRendered.map(({ e, Content }) => (
-          <li class="reveal">
+          <li class="rv">
             <div><span class="stamp">[{e.data.stamp ?? '----'}]</span><span class="org">{e.data.short}</span></div>
             <div class="head">{e.data.role}</div>
             <p class="meta">{e.data.org} · {e.data.location}{e.data.dates ? ` · ${e.data.dates}` : ''}</p>
@@ -157,7 +154,7 @@ const jsonLd = {
           </li>
         ))}
       </ol>
-      <div class="edu reveal">
+      <div class="edu rv">
         <p>{site.leadership}. {site.education}, expected {site.grad}. CGPA {site.cgpa}/10.</p>
         <p>Coursework: {site.coursework}.</p>
       </div>
@@ -165,7 +162,7 @@ const jsonLd = {
 
     <section id="skills" aria-labelledby="skills-h">
       <Heading n="04" label="Skills" tag="Languages, EDA, protocols" id="skills-h" />
-      <dl class="skills reveal">
+      <dl class="skills rv">
         {skills.map((s) => (
           <>
             <dt>{s.label}</dt>
@@ -179,8 +176,7 @@ const jsonLd = {
 
     <section id="contact" aria-labelledby="contact-h">
       <Heading n="05" label="Contact" tag="Email, GitHub, LinkedIn" id="contact-h" />
-      <p class="note note-mail" aria-hidden="true">email is fastest<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 20 4, 40 14, 44 32 M44 32 l-7 -7 M44 32 l 8 -6"/></svg></p>
-      <ul class="kv reveal">
+      <ul class="kv rv">
         <li><span class="k">email</span><a href="#contact" data-mail="text" data-u={site.emailUser} data-d={site.emailDomain}><noscript>{site.emailUser} [at] {site.emailDomain.replace('.', ' [dot] ')}</noscript></a></li>
         <li><span class="k">email (college)</span><a href="#contact" data-mail="text" data-u={site.email2User} data-d={site.email2Domain}><noscript>{site.email2User} [at] {site.email2Domain.replaceAll('.', ' [dot] ')}</noscript></a></li>
         <li><span class="k">github</span><a href={site.github}>github.com/ApratimPhadke</a></li>
