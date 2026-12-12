@@ -1,6 +1,2 @@
-node_modules/
-dist/
-.astro/
-.DS_Store
-*.log
-scripts/forbidden.local.txt
+__pycache__/
+*.pyc

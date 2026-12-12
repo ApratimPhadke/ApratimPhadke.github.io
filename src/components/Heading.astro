@@ -1,9 +1,0 @@
----
-interface Props { label: string; n?: string; id?: string; as?: 'h1' | 'h2'; tag?: string }
-const { label, n, id, as: Tag = 'h2', tag } = Astro.props;
----
-<div class="sec-head">
-  <span class="num" aria-hidden="true">{n ?? '00'}</span>
-  <Tag id={id}>{label}</Tag>
-  {tag && <span class="tag">{tag}</span>}
-</div>

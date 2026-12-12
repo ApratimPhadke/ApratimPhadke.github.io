@@ -1,5 +1,0 @@
-{
-  "01-mutation-testing.jpg": "Terminal output of the mutation script: 18 mutants listed, ending with '18 mutants: 18 killed, 0 survived, 0 invalid', then a Klaus Dormann run reaching 96241367 cycles",
-  "02-ctest-87-of-87.jpg": "ctest output showing tests 67 to 87 passing, ending with '100% tests passed, 0 tests failed out of 87'",
-  "03-functional-decimal-bench.jpg": "Terminal output: the Klaus Dormann functional test stops at its success trap after 96241367 cycles, the Clark decimal check passes, and bench_cpu reports 424.1 MHz emulated"
-}
