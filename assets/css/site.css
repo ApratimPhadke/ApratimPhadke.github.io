@@ -339,9 +339,9 @@ span.sk-tag { background: transparent; border-style: dashed; color: var(--ink-2)
 .prose { display: grid; gap: 14px; color: var(--ink-2); max-width: 36em; }
 
 /* ---------------------------------------------------------------- contact */
-.sec-contact { background: var(--ink); color: var(--paper); border-top: 0 !important; overflow: hidden; padding-bottom: calc(clamp(72px, 9vw, 124px) + 290px); }
-.ascii-me { position: absolute; left: max(var(--gut, 20px), calc((100vw - var(--wrap)) / 2 + var(--gut, 20px))); bottom: 22px; margin: 0; font-family: var(--mono); font-size: 5.6px; line-height: 5.6px; letter-spacing: 0; white-space: pre; color: #8FDDB8; opacity: .8; pointer-events: none; user-select: none; }
-@media (max-width: 720px) { .ascii-me { font-size: 4.6px; line-height: 4.6px; } .sec-contact { padding-bottom: calc(clamp(72px, 9vw, 124px) + 250px); } }
+.sec-contact { background: var(--ink); color: var(--paper); border-top: 0 !important; overflow: hidden; padding-bottom: calc(clamp(72px, 9vw, 124px) + 440px); }
+.ascii-me { position: absolute; left: max(var(--gut, 20px), calc((100vw - var(--wrap)) / 2 + var(--gut, 20px))); bottom: 22px; margin: 0; font-family: var(--mono); font-size: 8px; line-height: 8px; letter-spacing: 0; white-space: pre; color: #8FDDB8; opacity: .8; pointer-events: none; user-select: none; }
+@media (max-width: 720px) { .ascii-me { font-size: 6px; line-height: 6px; } .sec-contact { padding-bottom: calc(clamp(72px, 9vw, 124px) + 340px); } }
 .sec-contact .label { color: #9AB8AA; }
 .sec-contact .label span { color: #8FDDB8; }
 .sec-contact .lead { color: #C3DACE; font-size: var(--t-lead); margin-bottom: 28px; max-width: 30em; }
